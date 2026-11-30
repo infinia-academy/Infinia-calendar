@@ -690,7 +690,7 @@ function renderQuotePngCanvas(){
   const months=quoteCalendarMonths(range,selected).map(month=>measureQuotePngMonth(ctx,month));
   const {col,gap,scale}=QUOTE_PNG,headerH=128,calendarY=quoteHidePrice?158:276;
   const W=110+QUOTE_WEEKDAYS.length*col+(QUOTE_WEEKDAYS.length-1)*gap;
-  const H=calendarY+months.reduce((sum,month)=>sum+month.height,0)+(quoteHidePrice?54:300);
+  const H=calendarY+months.reduce((sum,month)=>sum+month.height,0)+(quoteHidePrice?54:320);
   canvas.width=W*scale;
   canvas.height=H*scale;
   ctx.scale(scale,scale);
