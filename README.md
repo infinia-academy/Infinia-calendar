@@ -152,7 +152,9 @@ The website login is a lightweight client-side gate. The private data boundary r
 
 ## Quotation PNG export
 
-The quotation panel includes **Copy PNG** and **Download PNG** controls. The PNG is rendered as a clean high-resolution customer quotation from the currently selected date range, pathways, lesson slots, and live pricing totals. Clipboard copy falls back to a PNG download if the browser blocks image clipboard access.
+The quotation preview keeps pathway labels and has **−** and **+** controls that resize only the preview calendar. **Copy PNG** and **Download PNG** export the selected range at 4× scale. Each week includes Monday through Sunday, with empty days intact and lesson labels such as `Math by Kru Tuang`. Clipboard copy falls back to a PNG download if the browser blocks image clipboard access.
+
+Use **Student from Google Calendar** to search names from the events' `Students:` sections in the selected date range. Choosing a student includes the lessons that list them. Add pathways to compare schedules and see overlaps side by side. A lesson that matches both filters appears and counts once. The selected name is used in the PNG title unless a custom title name is entered.
 
 
 ## Parent message copy
@@ -163,6 +165,4 @@ The quotation panel includes **Copy Message**. It prompts for the student name, 
 ## Latest quotation export updates
 
 - Student name(s) field adds the rendered title `ตารางเรียน <start - end> ของน้อง <name>`.
-- Schedule event pills and fonts are approximately 2x larger/taller in the quotation preview and PNG export.
-- PNG export remains at 4x canvas scale.
 - Subject pills, manual integer discount, date codes such as `2 MON`, and Hide Price schedule-only export remain supported.

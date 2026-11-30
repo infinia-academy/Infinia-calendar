@@ -33,16 +33,39 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
 .discount-card{border:1px solid #c7d1ff;background:#f5f7ff;border-radius:12px;padding:11px 14px}.discount-card strong{display:block;color:#293a9b;font-size:18px}.discount-card span{font-size:11px;color:#667085}
 .quote-error{display:none;border:1px solid #fecdca;background:#fef3f2;color:#912018;border-radius:10px;padding:9px 11px;font-size:12px;margin-top:12px}.quote-error.show{display:block}
 .quote-preview{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.quote-preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}.quote-preview-head h3{margin:0;font-size:17px}.quote-preview-head p{margin:2px 0 0;color:var(--muted);font-size:11px}.quote-preview-count{background:#f2f4f7;color:#475467;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800}
-.quote-month{margin:0 0 20px}.quote-month-title{font-size:14px;font-weight:850;color:#344054;margin:7px 0 8px}.quote-calendars{overflow-x:auto;--quote-day-width:190px;--quote-mini-day-min-height:220px;--quote-lesson-min-height:84px}.mini-weekdays,.mini-calendar{display:grid;grid-template-columns:repeat(7,var(--quote-day-width));gap:4px;width:max-content}.mini-weekdays{margin-bottom:4px}.mini-weekdays span{text-align:center;font-size:9px;font-weight:800;color:#98a2b3;letter-spacing:.03em}.mini-day{min-height:var(--quote-mini-day-min-height);border:1px solid var(--line);border-radius:8px;background:#fff;padding:5px;overflow:hidden}.mini-day.out-range{background:#fafafa}.mini-date{display:flex;align-items:center;justify-content:flex-start;font-size:13px;font-weight:900;color:#475467;margin-bottom:6px;letter-spacing:.02em}.mini-day.out-range .mini-date{color:#b7bec8}.mini-events{display:grid;gap:6px}.mini-slot{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}.mini-slot.multi{grid-template-columns:repeat(var(--slot-count),minmax(0,1fr));gap:6px;padding:3px;border:1px dashed #cbd5e1;border-radius:7px;background:#f8fafc}.mini-lesson{appearance:none;width:100%;text-align:left;border:1px solid #aeb8ff;background:#eef0ff;color:#2437a6;border-radius:7px;padding:5px 7px;font-size:23px;font-weight:850;line-height:1.05;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-width:0;min-height:var(--quote-lesson-min-height)}.mini-slot.multi .mini-lesson{padding:5px 7px;font-size:23px;min-height:var(--quote-lesson-min-height)}.mini-lesson .lesson-name{white-space:nowrap;min-width:0;width:100%;overflow:visible}.mini-lesson .lesson-time{display:block;font-size:19px;font-weight:780;line-height:1;white-space:nowrap;opacity:.95;overflow:visible}.mini-slot.multi .mini-lesson .lesson-name,.mini-slot.multi .mini-lesson .lesson-time{width:100%;overflow:visible;white-space:nowrap}.mini-slot.multi .mini-lesson .lesson-time{text-align:left;font-size:19px}.mini-lesson.q-Tuang{background:var(--tuang);border-color:#fda4af;color:#9f1239}.mini-lesson.q-Boom{background:var(--boom);border-color:#facc15;color:#854d0e}.mini-lesson.q-Lek{background:var(--lek);border-color:#fb923c;color:#9a3412}.mini-lesson.q-Mint{background:var(--mint);border-color:#f9a8d4;color:#9d174d}.mini-lesson.q-Baipak{background:var(--baipak);border-color:#93c5fd;color:#1e40af}.mini-lesson.q-Base{background:var(--base);border-color:#86efac;color:#166534}.mini-lesson.q-Unknown{background:#eef0ff;border-color:#aeb8ff;color:#2437a6}.mini-lesson.off{background:#fff!important;border-color:#d0d5dd!important;color:#98a2b3!important;text-decoration:line-through;opacity:.68}.mini-empty{font-size:9px;color:#c0c6d0}.quote-hint{margin-top:6px;font-size:9.5px;color:var(--muted)}
+.quote-student-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.quote-student-picker select{min-width:0;width:100%;padding:11px 12px}
+.quote-preview-controls,.quote-zoom{display:flex;align-items:center;gap:6px}
+.quote-preview-controls{flex-wrap:wrap;justify-content:flex-end}
+.quote-zoom button{width:36px;height:34px;padding:0;font-size:18px}
+.quote-zoom button:disabled{opacity:.45;cursor:default}
+.quote-zoom output{min-width:42px;text-align:center;font-size:11px;font-weight:800;color:#475467}
+.quote-calendars{overflow-x:auto}
+.quote-calendar-grid{width:1120px}
+.quote-month{margin:0 0 16px}
+.quote-month-title{font-size:16px;font-weight:850;color:#344054;margin:7px 0 8px}
+.mini-weekdays,.mini-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mini-weekdays{margin-bottom:4px}
+.mini-weekdays span{text-align:center;font-size:11px;font-weight:800;color:#667085}
+.mini-day{min-height:64px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:5px}
+.mini-day.out-range{background:#fafafa}
+.mini-date{font-size:13px;font-weight:900;color:#475467;margin-bottom:5px}
+.mini-day.out-range .mini-date{color:#98a2b3}
+.mini-events,.mini-slot{display:grid;gap:4px}
+.mini-slot.multi{grid-template-columns:repeat(auto-fit,minmax(54px,1fr));padding:3px;border:1px dashed #98a2b3;border-radius:7px;background:#f8fafc}
+.mini-lesson{appearance:none;text-align:left;border:1px solid #aeb8ff;background:#eef0ff;color:#2437a6;border-radius:7px;padding:5px;font-size:15px;font-weight:850;line-height:1.15;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:46px;overflow-wrap:anywhere}
+.mini-lesson .lesson-time{font-size:12px;font-weight:780}
+.mini-slot.multi .mini-lesson{font-size:13px}
+.mini-lesson.q-Tuang{background:var(--tuang);border-color:#fda4af;color:#9f1239}.mini-lesson.q-Boom{background:var(--boom);border-color:#facc15;color:#854d0e}.mini-lesson.q-Lek{background:var(--lek);border-color:#fb923c;color:#9a3412}.mini-lesson.q-Mint{background:var(--mint);border-color:#f9a8d4;color:#9d174d}.mini-lesson.q-Baipak{background:var(--baipak);border-color:#93c5fd;color:#1e40af}.mini-lesson.q-Base{background:var(--base);border-color:#86efac;color:#166534}.mini-lesson.q-Unknown{background:#eef0ff;border-color:#aeb8ff;color:#2437a6}.mini-lesson.off{background:#fff!important;border-color:#d0d5dd!important;color:#98a2b3!important;text-decoration:line-through;opacity:.68}.quote-hint{margin-top:6px;font-size:9.5px;color:var(--muted)}
 .quote-summary{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:10px;margin-top:15px}.quote-result{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.quote-result span{display:block;text-transform:uppercase;letter-spacing:.04em;font-size:9px;font-weight:850;color:#667085}.quote-result b{display:block;font-size:22px;margin-top:3px}.quote-pricing{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.price-case{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff}.price-case.final{border-color:#9aa8ff;background:#f5f7ff}.price-case h4{margin:0 0 3px;font-size:13px}.price-case .deadline{font-size:10px;color:#667085}.price-case .big-price{font-size:30px;font-weight:900;margin:6px 0;color:#172033}.price-case.final .big-price{color:#293a9b}.price-case .breakdown{font-size:10.5px;color:#667085;line-height:1.45}.promo{display:inline-block;margin-top:8px;border-radius:999px;padding:4px 7px;font-size:9px;font-weight:850;background:#ecfdf3;color:#067647}.price-case.final .promo{background:#e8ebff;color:#293a9b}.quote-statusline{font-size:10.5px;color:#667085;margin-top:10px}.quote-actions{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.quote-export-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 2px}.quote-export-btn{border:1px solid #98a2b3;background:#fff;color:#344054;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:850}.quote-export-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.quote-export-status{font-size:10.5px;color:#667085;min-height:16px}
+.quote-export-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 2px}.quote-export-btn{border:1px solid #98a2b3;background:#fff;color:#344054;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:850}.quote-export-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.quote-export-btn:disabled{opacity:.55;cursor:default}.quote-export-status{font-size:10.5px;color:#667085;min-height:16px}
 .message-overlay{position:fixed;inset:0;background:#10182888;z-index:110;display:grid;place-items:center;padding:14px}.message-modal{width:min(620px,100%);background:#fff;border-radius:16px;border:1px solid #ffffff66;box-shadow:0 24px 64px #10182855;overflow:hidden}.message-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:17px 20px 13px;border-bottom:1px solid var(--line)}.message-head h3{margin:0 0 3px;font-size:19px}.message-head p{margin:0;color:var(--muted);font-size:11px}.message-close{border:0;background:#f2f4f7;color:#475467;width:34px;height:34px;border-radius:9px;font-size:22px}.message-body{padding:18px 20px 20px;display:grid;gap:14px}.message-field{display:grid;gap:6px}.message-field label,.message-label{font-size:12px;font-weight:800;color:#475467}.message-field input[type=text],.message-field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--text);font-size:14px}.message-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fafbff}.message-toggle-copy strong{display:block;font-size:12px}.message-toggle-copy span{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.switch{position:relative;width:46px;height:26px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.switch-slider{position:absolute;inset:0;border-radius:999px;background:#d0d5dd;transition:.18s}.switch-slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.18s}.switch input:checked+.switch-slider{background:var(--accent)}.switch input:checked+.switch-slider:before{transform:translateX(20px)}.message-preview{width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:11px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#344054;background:#fafafa}.message-actions{display:flex;justify-content:flex-end;gap:8px;align-items:center}.message-status{margin-right:auto;font-size:10.5px;color:var(--muted)}.app-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#172033;color:#fff;padding:12px 16px;border-radius:12px;font:700 13px/1.3 Inter, Arial, sans-serif;box-shadow:0 10px 30px rgba(16,24,40,.22);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:200}.app-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 .login-shell{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(180deg,#101828 0 38%,#f6f7fb 38%)}.login-card{width:min(430px,100%);background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:26px;box-shadow:0 20px 60px #10182835}.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}.login-mark{width:42px;height:42px;border-radius:12px;background:#3448c5;color:#fff;display:grid;place-items:center;font-weight:900}.login-card h1{font-size:21px;margin:0}.login-card p{font-size:12px;color:var(--muted);margin:3px 0 0}.login-field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.login-field label{font-size:12px;font-weight:750;color:#475467}.login-field input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;outline:none}.login-field input:focus{border-color:#8090f2;box-shadow:0 0 0 3px #3448c51a}.login-submit{width:100%;border:0;background:#3448c5;color:#fff;border-radius:10px;padding:11px 14px;font-weight:800;margin-top:6px}.login-error{font-size:12px;color:var(--danger);margin-top:10px;min-height:18px}.login-foot{font-size:10.5px;color:#98a2b3;line-height:1.4;margin-top:14px}
-@media(max-width:900px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.dow{display:none}.day{min-height:130px}.quote-grid{grid-template-columns:1fr}.quote-field.full{grid-column:1}.quote-summary,.quote-pricing{grid-template-columns:1fr}.mini-day{min-height:150px}.mini-lesson{font-size:16px;min-height:58px}.mini-slot.multi .mini-lesson{font-size:15px;min-height:64px}}
-@media(max-width:680px){.mini-weekdays,.mini-calendar{grid-template-columns:repeat(7,minmax(70px,1fr));min-width:520px}.quote-month{overflow-x:auto;padding-bottom:4px}.quote-body{padding:14px}.quote-head{padding:14px}.pathway-chip{font-size:11px}}
+@media(max-width:900px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.dow{display:none}.day{min-height:130px}.quote-grid{grid-template-columns:1fr}.quote-field.full{grid-column:1}.quote-summary,.quote-pricing{grid-template-columns:1fr}}
+@media(max-width:680px){.quote-student-picker{grid-template-columns:minmax(0,1fr)}.quote-body{padding:14px}.quote-head{padding:14px}.pathway-chip{font-size:11px}}
 @media(max-width:560px){.calendar{grid-template-columns:1fr}.wrap{padding:10px}.day{min-height:auto}.toolbar{align-items:stretch}.tabs{width:100%}.tab{flex:1}.toolbar select,.level-picker,.level-picker-btn{width:100%;min-width:0}.level-menu{width:100%}.spacer{display:none}.month-nav{width:100%;justify-content:center}.header-inner{align-items:flex-start}.header-actions{max-width:55%}}
-@media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.quote-overlay{position:static;background:#fff;padding:0}.quote-modal{box-shadow:none;max-height:none;border:0;width:100%}.quote-close,.quote-actions,.quote-grid,.quote-error{display:none!important}.quote-head{position:static}.quote-month{break-inside:avoid}.mini-day,.mini-lesson,.quote-result,.price-case{-webkit-print-color-adjust:exact;print-color-adjust:exact}.login-shell,#app{display:none!important}}
+@media print{@page{size:A3 landscape;margin:8mm}body{background:#fff}.quote-overlay{position:static;background:#fff;padding:0}.quote-modal{box-shadow:none;max-height:none;border:0;width:100%}.quote-close,.quote-actions,.quote-grid,.quote-error,.quote-zoom{display:none!important}.quote-calendar-grid{width:100%;zoom:1!important}.quote-head{position:static}.quote-month{break-inside:avoid}.mini-day,.mini-lesson,.quote-result,.price-case{-webkit-print-color-adjust:exact;print-color-adjust:exact}.login-shell,#app{display:none!important}}
 </style>
 </head>
 <body>
@@ -110,11 +133,19 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
 <div id="quoteOverlay" class="quote-overlay" hidden>
   <section class="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
     <div class="quote-head">
-      <div><h2 id="quoteTitle">Course Price Calculator</h2><p>Choose the date range and levels, then tap individual lesson slots to include or exclude them.</p></div>
+      <div><h2 id="quoteTitle">Course Price Calculator</h2><p>Choose a date range, student or pathways, then select the lessons to quote.</p></div>
       <button id="quoteClose" class="quote-close" type="button" aria-label="Close calculator">×</button>
     </div>
     <div class="quote-body">
       <div class="quote-grid">
+        <div class="quote-field full">
+          <label for="quoteStudent">Student from Google Calendar</label>
+          <div class="quote-student-picker">
+            <input id="quoteStudentSearch" type="text" autocomplete="off" aria-label="Search student names" placeholder="Search student names">
+            <select id="quoteStudent" aria-describedby="quoteStudentHint"><option value="">No student selected</option></select>
+          </div>
+          <span class="quote-helper" id="quoteStudentHint" aria-live="polite"></span>
+        </div>
         <div class="quote-field full">
           <label>Levels / pathways</label>
           <div id="quoteLevelPicks" class="pathway-picks"></div>
@@ -143,10 +174,17 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
       <div class="quote-preview">
         <div class="quote-preview-head">
           <div><h3>Period selection</h3><p>Tap any lesson to include or exclude it from the quotation. Clashing lessons render side-by-side.</p></div>
-          <span id="quotePreviewCount" class="quote-preview-count">0 selected</span>
+          <div class="quote-preview-controls">
+            <span id="quotePreviewCount" class="quote-preview-count">0 selected</span>
+            <div class="quote-zoom" role="group" aria-label="Preview zoom">
+              <button id="quoteZoomOut" class="mini-action" type="button" aria-label="Zoom out calendar" aria-controls="quoteCalendarGrid">−</button>
+              <output id="quoteZoomValue" aria-live="polite">100%</output>
+              <button id="quoteZoomIn" class="mini-action" type="button" aria-label="Zoom in calendar" aria-controls="quoteCalendarGrid">+</button>
+            </div>
+          </div>
         </div>
-        <div id="quoteCalendars" class="quote-calendars"></div>
-        <div class="quote-hint">Selected pathways control which lesson slots appear. Turning a pathway off removes its slots from the quotation; turning it back on selects its available slots again unless you manually deselected a specific slot.</div>
+        <div id="quoteCalendars" class="quote-calendars"><div id="quoteCalendarGrid" class="quote-calendar-grid"></div></div>
+        <div class="quote-hint">Add pathways to compare their lessons with the student's schedule. Each lesson appears once.</div>
       </div>
 
       <div class="quote-summary" aria-live="polite">
@@ -199,15 +237,17 @@ const SPECIAL_RATES = [
   {prefix:'Kicker',rate:500},{prefix:'Fast',rate:500},{prefix:'Inkjet',rate:400},{prefix:'Peak',rate:500},{prefix:'P4 B',rate:200},{prefix:'AFAPS',rate:200}
 ];
 let tokenClient=null,accessToken=null,tokenExpiresAt=0,events=[],eventStore=new Map(),view='overview',currentMonth=C.defaultMonth||new Date().toISOString().slice(0,7),selectedLevels=new Set(LEVELS),autoRefreshTimer=null;
-let quoteLevels=new Set(LEVELS),quoteSubjects=new Set(),quoteSubjectDeselected=new Set(),quoteSelection=new Set(),quoteDeselected=new Set(),quoteBusy=false,quoteHidePrice=false;
+let quoteStudent='',quoteStudentOptions=new Map(),quotePathwaysCustomized=false,quoteZoom=null;
+let quoteLevels=new Set(LEVELS),quoteSubjects=new Set(),quoteSubjectDeselected=new Set(),quoteSelection=new Set(),quoteDeselected=new Set(),quoteHidePrice=false;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'THB',maximumFractionDigits:2}).format(Number(n)||0)}
 function fmtDateTime(d){return new Intl.DateTimeFormat('en-GB',{timeZone:C.timezone||'Asia/Bangkok',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)}
-function isoDateLocal(d){return new Intl.DateTimeFormat('en-CA',{timeZone:C.timezone||'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+const calendarDateFormat=new Intl.DateTimeFormat('en-CA',{timeZone:C.timezone||'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
+function isoDateLocal(d){return calendarDateFormat.format(d)}
 function parseLocalDate(s){return new Date(`${s}T00:00:00+07:00`)}
-function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+function addDays(d,n){const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x}
 function monthParts(){const [y,m]=currentMonth.split('-').map(Number);return {y,m}}
 function monthBounds(){const {y,m}=monthParts();const next=new Date(Date.UTC(y,m,1));const ny=next.getUTCFullYear(),nm=String(next.getUTCMonth()+1).padStart(2,'0');return {start:new Date(`${y}-${String(m).padStart(2,'0')}-01T00:00:00+07:00`),end:new Date(`${ny}-${nm}-01T00:00:00+07:00`)}}
 function monthTitle(){const {y,m}=monthParts();return new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(y,m-1,1))}
@@ -279,7 +319,28 @@ async function fetchCalendarEvents(silent=false){
 function normalizeEvent(e){
   const title=(e.summary||'(Untitled event)').trim(),description=e.description||'';const teacher=detectTeacher(e,title+' '+description),rawLevel=detectRawLevel(title),level=detectFilterLevel(title),special=detectSpecialRate(title);const allDay=!!e.start?.date;
   const start=allDay?new Date(e.start.date+'T00:00:00+07:00'):new Date(e.start?.dateTime),end=allDay?new Date(e.end.date+'T00:00:00+07:00'):new Date(e.end?.dateTime);const hours=allDay?0:Math.max(0,(end-start)/3600000);const rate=special?.rate??normalRate(rawLevel);const price=rate==null?null:hours*rate;
-  return {id:e.id,title,description,teacher,rawLevel,level,start,end,allDay,hours,rate,price,specialRate:special?.prefix||null,htmlLink:e.htmlLink||''};
+  return {id:e.id,title,description,students:calendarStudentNames(description),teacher,rawLevel,level,start,end,allDay,hours,rate,price,specialRate:special?.prefix||null,htmlLink:e.htmlLink||''};
+}
+function studentKey(name){return name.normalize('NFC').toLocaleLowerCase()}
+function calendarStudentNames(description){
+  const lines=description.replace(/<br\s*\/?>|<\/(?:div|p|li|ul|ol)>/gi,'\n').replace(/<li\b[^>]*>/gi,'- ');
+  const template=document.createElement('template');
+  template.innerHTML=lines;
+  const names=new Map();
+  let inRoster=false;
+  for(const raw of template.content.textContent.split(/\r?\n/)){
+    const line=raw.trim();
+    const heading=line.match(/^(?:\*{1,2})?(?:students?|student names?|รายชื่อนักเรียน|นักเรียน)\s*[:：]\s*(?:\*{1,2})?\s*(.*)$/i);
+    if(heading)inRoster=true;
+    if(!inRoster||!line||/^(?:onsite|online)\s*:\s*$/i.test(line))continue;
+    if(!heading&&/^(?:\\?-{3,}|\[|[^:：]+[:：])/.test(line))break;
+    const entries=(heading?heading[1]:line).replace(/^(?:\\?[-*•–]|\d+[.)])\s*/,'').split(/[,;、]/);
+    for(const entry of entries){
+      const name=entry.replace(/\s*(?:[\p{Extended_Pictographic}\uFE0F\u200D]\s*)+$/u,'').replace(/\s+/g,' ').trim();
+      if(/\p{L}/u.test(name))names.set(studentKey(name),name);
+    }
+  }
+  return names;
 }
 function detectTeacher(e,text){const explicit=e.extendedProperties?.private?.teacher||e.extendedProperties?.shared?.teacher||'';const hay=(explicit+' '+text).toLowerCase();for(const t of TEACHERS){if(new RegExp(`\\b(?:kru\\s+)?${t.toLowerCase()}\\b`,'i').test(hay))return t}return'Unknown'}
 function detectRawLevel(title){const m=String(title).match(/\b([PM])\s*([1-9]|1[0-2])\b/i);return m?`${m[1].toUpperCase()}${m[2]}`:null}
@@ -288,7 +349,8 @@ function normalRate(raw){if(!raw)return null;const m=raw.match(/^([PM])(\d+)$/);
 function detectSpecialRate(title){const lower=String(title).toLowerCase();return SPECIAL_RATES.find(x=>lower.startsWith(x.prefix.toLowerCase()))||null}
 function visibleEvents(){let out=[...events];const {start,end}=monthBounds();out=out.filter(e=>e.start>=start&&e.start<end);if(view==='teacher')out=out.filter(e=>e.teacher===$('teacherSelect').value);if(view==='levels')out=out.filter(e=>selectedLevels.has(e.level));return out}
 function eventDateKey(e){return isoDateLocal(e.start)}
-function eventTime(e){if(e.allDay)return'All day';const f=new Intl.DateTimeFormat('en-GB',{timeZone:C.timezone||'Asia/Bangkok',hour:'2-digit',minute:'2-digit',hour12:false});return `${f.format(e.start)}–${f.format(e.end)}`}
+const calendarTimeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:C.timezone||'Asia/Bangkok',hour:'2-digit',minute:'2-digit',hour12:false});
+function eventTime(e){return e.allDay?'All day':`${calendarTimeFormat.format(e.start)}–${calendarTimeFormat.format(e.end)}`}
 function render(){renderToolbar();renderSummary();renderCalendar()}
 function renderToolbar(){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('teacherSelect').hidden=view!=='teacher';$('levelPicker').hidden=view!=='levels';$('monthLabel').textContent=monthTitle()}
 function renderSummary(){const ev=visibleEvents(),priced=ev.filter(e=>e.price!=null),hours=ev.reduce((s,e)=>s+e.hours,0),subtotal=priced.reduce((s,e)=>s+e.price,0),unpriced=ev.length-priced.length;$('summary').innerHTML=`<div class="stat"><b>${ev.length}</b><span>Events shown</span></div><div class="stat"><b>${hours.toFixed(1)}</b><span>Teaching hours</span></div><div class="stat"><b>${money(subtotal)}</b><span>Pre-discount value</span></div><div class="stat"><b>${new Set(ev.map(e=>eventDateKey(e))).size}</b><span>Active days</span></div><div class="stat"><b>${unpriced}</b><span>Unpriced / all-day events</span></div>`}
@@ -308,124 +370,342 @@ function initControls(){
   $('levelOptions').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const checked=[...$('levelOptions').querySelectorAll('input:checked')].map(x=>x.value);if(!checked.length){cb.checked=true;return}selectedLevels=new Set(checked);updateLevelButton();render()});
   $('levelPickerBtn').onclick=e=>{e.stopPropagation();$('levelMenu').hidden=!$('levelMenu').hidden;$('levelPickerBtn').setAttribute('aria-expanded',String(!$('levelMenu').hidden))};$('levelAll').onclick=()=>{$('levelOptions').querySelectorAll('input').forEach(x=>x.checked=true);selectedLevels=new Set(LEVELS);updateLevelButton();render()};document.addEventListener('click',e=>{if(!$('levelPicker').contains(e.target))$('levelMenu').hidden=true});
   $('prevMonth').onclick=()=>changeMonth(-1);$('nextMonth').onclick=()=>changeMonth(1);$('refreshBtn').onclick=()=>fetchCalendarEvents();$('connectGoogleBtn').onclick=requestGoogleAccess;$('logoutBtn').onclick=logout;$('quoteBtn').onclick=openQuote;$('quoteClose').onclick=closeQuote;$('quoteOverlay').onclick=e=>{if(e.target===$('quoteOverlay'))closeQuote()};$('printBtn').onclick=()=>window.print();$('quoteCopyPng').onclick=copyQuotePng;$('quoteDownloadPng').onclick=()=>downloadQuotePng();$('quoteCopyMessage').onclick=openMessageDialog;$('messageClose').onclick=closeMessageDialog;$('messageCancel').onclick=closeMessageDialog;$('messageOverlay').onclick=e=>{if(e.target===$('messageOverlay'))closeMessageDialog()};$('messageStudentName').oninput=updateMessagePreview;$('messageSenderGender').onchange=updateMessagePreview;$('messageIncludePricing').onchange=updateMessagePreview;$('messageCopy').onclick=copyParentMessage;
-  $('quoteSelectAllLevels').onclick=()=>{quoteLevels=new Set(LEVELS);renderQuoteLevelPicks();syncQuoteSelection();renderQuote()};$('quoteClearLevels').onclick=()=>{quoteLevels.clear();renderQuoteLevelPicks();syncQuoteSelection();renderQuote()};$('quoteHidePrice').onclick=()=>{quoteHidePrice=!quoteHidePrice;$('quoteHidePrice').classList.toggle('active',quoteHidePrice);$('quoteHidePrice').setAttribute('aria-pressed',String(quoteHidePrice));$('quoteHidePrice').textContent=quoteHidePrice?'Hide Price ✓':'Hide Price'};$('quoteStart').onchange=handleQuoteDateChange;$('quoteEnd').onchange=handleQuoteDateChange;$('quoteStudentNames').oninput=()=>renderQuote();$('quoteManualDiscount').oninput=()=>renderQuote();
+  $('quoteSelectAllLevels').onclick=()=>setQuoteLevels(LEVELS);
+  $('quoteClearLevels').onclick=()=>setQuoteLevels([]);
+  $('quoteHidePrice').onclick=()=>{quoteHidePrice=!quoteHidePrice;renderQuote()};
+  $('quoteStart').onchange=$('quoteEnd').onchange=handleQuoteDateChange;
+  $('quoteManualDiscount').oninput=renderQuote;
+  $('quoteStudentSearch').oninput=renderQuoteStudentOptions;
+  $('quoteStudent').onchange=handleQuoteStudentChange;
+  $('quoteZoomOut').onclick=()=>changeQuoteZoom(-.15);
+  $('quoteZoomIn').onclick=()=>changeQuoteZoom(.15);
+  new ResizeObserver(applyQuoteZoom).observe($('quoteCalendars'));
 }
 function updateLevelButton(){const a=[...selectedLevels];$('levelPickerBtn').textContent=a.length===LEVELS.length?'All levels':a.length<=3?a.join(', '):`${a.length} levels selected`}
 function discountRate(subtotal){return subtotal>=10000?.15:subtotal>=5000?.10:0}
-function normalizedQuoteTitle(title){return String(title||'').replace(/\bKru\s+(?:Tuang|Boom|Lek|Mint|Baipak|Base)\b/gi,'').replace(/<>|[<>]/g,'').replace(/\s*[|•·-]\s*$/,'').replace(/\s{2,}/g,' ').trim()}
-function quoteEventLabel(event){return normalizedQuoteTitle(event.title)||'Lesson'}
-function quoteEventDisplay(event){return `${quoteEventLabel(event)} | ${eventTime(event).replace('–','-')}`}
-function quoteRenderedTitle(range){const names=String($('quoteStudentNames')?.value||'').trim();const dates=`${thaiShortDate(range.start)} - ${thaiShortDate(range.end)}`;return names?`ตารางเรียน ${dates} ของน้อง ${names}`:`ตารางเรียน ${dates}`}
-function quoteBaseEligibleEvents(){const r=quoteRange();if(!r)return[];return events.filter(e=>e.start>=r.start&&e.start<r.endExclusive&&quoteLevels.has(e.level)).sort((a,b)=>a.start-b.start||a.title.localeCompare(b.title))}
+const quoteTeacherSuffix=/(?:\bby\s+)?\bKru\s+(.+)$/i;
+function quoteEventLabel(event){
+  return event.title.replace(quoteTeacherSuffix,'').replace(/[<>]/g,'').replace(/[\s|•·-]+$/,'').replace(/\s{2,}/g,' ').trim()||'Lesson';
+}
+function quotePngEventLabel(event){
+  const subject=quoteEventLabel(event)
+    .replace(/^\b[PM]\s*\d+\b(?:\s+[A-Z](?=\s+\S))?\s*/i,'')
+    .replace(/^(?:Kicker|Fast|Inkjet|Peak|AFAPS)\b\s*/i,'')
+    .replace(/^\((.*)\)$/,'$1').replace(/^AFAPS\s+/i,'')
+    .replace(/^[\s|•·–—:-]+/,'').trim()||'Lesson';
+  const explicitTeacher=event.title.match(quoteTeacherSuffix)?.[1].trim();
+  const teacher=explicitTeacher?`Kru ${explicitTeacher}`:event.teacher==='Unknown'?'':TEACHER_NAMES[event.teacher];
+  return teacher?`${subject} by ${teacher}`:subject;
+}
+function quoteTime(event){return eventTime(event).replace('–','-')}
+function quoteStudentTitle(){return $('quoteStudentNames').value.trim()||quoteStudentOptions.get(quoteStudent)||''}
+function quoteRenderedTitle(range){
+  const names=quoteStudentTitle(),dates=`${thaiShortDate(range.start)} - ${thaiShortDate(range.end)}`;
+  return names?`ตารางเรียน ${dates} ของน้อง ${names}`:`ตารางเรียน ${dates}`;
+}
+function quoteRangeEvents(){
+  const range=quoteRange();
+  return range?events.filter(e=>e.start>=range.start&&e.start<range.endExclusive):[];
+}
+function quoteBaseEligibleEvents(){
+  return quoteRangeEvents().filter(e=>quoteLevels.has(e.level)||(quoteStudent&&e.students.has(quoteStudent)));
+}
+function updateQuoteStudentOptions(){
+  const selectedName=quoteStudentOptions.get(quoteStudent);
+  quoteStudentOptions=new Map(selectedName?[[quoteStudent,selectedName]]:[]);
+  for(const event of quoteRangeEvents()){
+    for(const [key,name] of event.students)quoteStudentOptions.set(key,name);
+  }
+  renderQuoteStudentOptions();
+}
+function renderQuoteStudentOptions(){
+  const query=studentKey($('quoteStudentSearch').value.trim());
+  const matches=[...quoteStudentOptions].filter(([key])=>key===quoteStudent||key.includes(query));
+  matches.sort((a,b)=>a[1].localeCompare(b[1]));
+  const select=$('quoteStudent');
+  select.replaceChildren(new Option('No student selected',''),...matches.map(([key,name])=>new Option(name,key)));
+  select.value=quoteStudent;
+  select.disabled=!matches.length;
+  $('quoteStudentHint').textContent=quoteStudent?'Showing lessons that list this student, plus any checked pathways.':matches.length?'Names come from events in the selected date range.':query?'No students match this search.':'No student names found in this date range.';
+}
+function setQuoteLevels(levels){
+  quotePathwaysCustomized=true;
+  quoteLevels=new Set(levels);
+  renderQuoteLevelPicks();
+  syncQuoteSelection();
+  renderQuote();
+}
+function handleQuoteStudentChange(){
+  quoteStudent=$('quoteStudent').value;
+  if(!quotePathwaysCustomized)quoteLevels=new Set(quoteStudent?[]:LEVELS);
+  $('quoteStudentSearch').value='';
+  updateQuoteStudentOptions();
+  renderQuoteLevelPicks();
+  syncQuoteSelection();
+  renderQuote();
+}
 function syncQuoteSubjects(){const available=[...new Set(quoteBaseEligibleEvents().map(quoteEventLabel))].sort((a,b)=>a.localeCompare(b));const availSet=new Set(available);for(const s of [...quoteSubjects])if(!availSet.has(s))quoteSubjects.delete(s);for(const s of [...quoteSubjectDeselected])if(!availSet.has(s))quoteSubjectDeselected.delete(s);for(const s of available)if(!quoteSubjectDeselected.has(s))quoteSubjects.add(s)}
 function quoteManualRate(){const raw=$('quoteManualDiscount')?.value?.trim?.()??'';if(raw==='')return null;const n=Math.max(0,Math.min(100,parseInt(raw,10)||0));return n/100}
 function computeQuoteMetrics(selected){const priced=selected.filter(e=>e.price!=null),hours=selected.reduce((s,e)=>s+e.hours,0),subtotal=priced.reduce((s,e)=>s+e.price,0),autoRate=discountRate(subtotal),manualRate=quoteManualRate(),rateUsed=manualRate==null?autoRate:manualRate,discount=subtotal*rateUsed,total=subtotal-discount,unpriced=selected.length-priced.length;return {selected,priced,hours,subtotal,autoRate,manualRate,rateUsed,discount,total,unpriced}}
-let quoteMeasureCtx=null;
-function quoteTextWidth(text,font){if(!quoteMeasureCtx){quoteMeasureCtx=document.createElement('canvas').getContext('2d')}quoteMeasureCtx.font=font;return quoteMeasureCtx.measureText(String(text??'')).width}
-function computeQuoteAutoLayout(selected){
-  const titleFont=23,timeFont=19,boxH=84,eventGap=7,cellPad=10,clashGap=6,minCol=190;
-  const eventRequiredWidth=e=>Math.ceil(Math.max(quoteTextWidth(quoteEventLabel(e),`850 ${titleFont}px Inter, Arial, sans-serif`),quoteTextWidth(eventTime(e).replace('–','-'),`750 ${timeFont}px Inter, Arial, sans-serif`))+18);
-  let col=minCol,maxGroups=0;
-  const byDay=new Map();for(const e of selected){const k=eventDateKey(e);if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(e)}
-  for(const dayEvents of byDay.values()){
-    const groups=groupClashes(dayEvents);maxGroups=Math.max(maxGroups,groups.length);
-    for(const g of groups){const widest=Math.max(...g.items.map(eventRequiredWidth)),req=widest*g.items.length+Math.max(0,g.items.length-1)*clashGap+cellPad*2;col=Math.max(col,req)}
-  }
-  col=Math.ceil(col);
-  const rowH=Math.max(220,42+maxGroups*(boxH+eventGap)+12);
-  return {titleFont,timeFont,boxH,eventGap,cellPad,clashGap,col,rowH};
+const QUOTE_ZOOM_MIN=.25,QUOTE_ZOOM_MAX=1.9;
+function currentQuoteZoom(){
+  const calendar=$('quoteCalendars'),grid=$('quoteCalendarGrid');
+  return quoteZoom??Math.min(1,Math.max(.5,calendar.clientWidth/grid.offsetWidth));
 }
-function applyQuoteAutoLayout(selected){const layout=computeQuoteAutoLayout(selected),cal=$('quoteCalendars');if(cal){cal.style.setProperty('--quote-day-width',`${layout.col}px`);cal.style.setProperty('--quote-mini-day-min-height',`${layout.rowH}px`);cal.style.setProperty('--quote-lesson-min-height',`${layout.boxH}px`)}return layout}
+function applyQuoteZoom(){
+  if($('quoteOverlay').hidden)return;
+  const zoom=currentQuoteZoom();
+  $('quoteCalendarGrid').style.zoom=String(zoom);
+  $('quoteZoomValue').textContent=`${Math.round(zoom*100)}%`;
+  $('quoteZoomOut').disabled=zoom<=QUOTE_ZOOM_MIN;
+  $('quoteZoomIn').disabled=zoom>=QUOTE_ZOOM_MAX;
+}
+function changeQuoteZoom(delta){
+  quoteZoom=Math.max(QUOTE_ZOOM_MIN,Math.min(QUOTE_ZOOM_MAX,currentQuoteZoom()+delta));
+  applyQuoteZoom();
+}
 function currentMonthDateStrings(){const {y,m}=monthParts();return {start:`${y}-${String(m).padStart(2,'0')}-01`,end:`${y}-${String(m).padStart(2,'0')}-${String(new Date(y,m,0).getDate()).padStart(2,'0')}`}}
 function quoteRange(){const s=$('quoteStart').value,e=$('quoteEnd').value;if(!s||!e)return null;const start=parseLocalDate(s),end=parseLocalDate(e);if(start>end)return null;return {start,end,endExclusive:addDays(end,1)}}
 function quoteEligibleEvents(){const base=quoteBaseEligibleEvents();return base.filter(e=>quoteSubjects.has(quoteEventLabel(e)))}
 function syncQuoteSelection(){syncQuoteSubjects();const eligible=quoteEligibleEvents(),ids=new Set(eligible.map(e=>e.id));for(const id of [...quoteSelection])if(!ids.has(id))quoteSelection.delete(id);for(const e of eligible)if(!quoteDeselected.has(e.id))quoteSelection.add(e.id)}
 function renderQuoteLevelPicks(){
   $('quoteLevelPicks').innerHTML=LEVELS.map(l=>`<label class="pathway-chip${quoteLevels.has(l)?'':' off'}"><input type="checkbox" value="${l}" ${quoteLevels.has(l)?'checked':''}><span>${l}</span></label>`).join('');
-  $('quoteLevelPicks').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{if(cb.checked)quoteLevels.add(cb.value);else quoteLevels.delete(cb.value);renderQuoteLevelPicks();syncQuoteSelection();renderQuote()});
+  $('quoteLevelPicks').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const levels=new Set(quoteLevels);if(cb.checked)levels.add(cb.value);else levels.delete(cb.value);setQuoteLevels(levels)});
 }
 function renderQuoteSubjectPicks(){
   const subjects=[...new Set(quoteBaseEligibleEvents().map(quoteEventLabel))].sort((a,b)=>a.localeCompare(b));
   $('quoteSubjectPicks').innerHTML=subjects.length?subjects.map(s=>`<label class="pathway-chip${quoteSubjects.has(s)?'':' off'}"><input type="checkbox" value="${esc(s)}" ${quoteSubjects.has(s)?'checked':''}><span>${esc(s)}</span></label>`).join(''):'<span class="quote-helper">No subjects in the current range.</span>';
   $('quoteSubjectPicks').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{if(cb.checked){quoteSubjects.add(cb.value);quoteSubjectDeselected.delete(cb.value)}else{quoteSubjects.delete(cb.value);quoteSubjectDeselected.add(cb.value)}syncQuoteSelection();renderQuote()});
 }
-async function openQuote(){const d=currentMonthDateStrings();$('quoteStart').value=d.start;$('quoteEnd').value=d.end;$('quoteStudentNames').value='';$('quoteManualDiscount').value='';quoteLevels=new Set(LEVELS);quoteSubjects.clear();quoteSubjectDeselected.clear();quoteSelection.clear();quoteDeselected.clear();quoteHidePrice=false;renderQuoteLevelPicks();$('quoteOverlay').hidden=false;await ensureQuoteRangeLoaded(true);syncQuoteSelection();renderQuote()}
-function closeQuote(){$('quoteOverlay').hidden=true}
+function openQuote(){
+  const dates=currentMonthDateStrings();
+  $('quoteStart').value=dates.start;
+  $('quoteEnd').value=dates.end;
+  $('quoteStudentNames').value=$('quoteStudentSearch').value=$('quoteManualDiscount').value='';
+  quoteStudent='';
+  quoteStudentOptions.clear();
+  quotePathwaysCustomized=false;
+  quoteLevels=new Set(LEVELS);
+  quoteSubjects.clear();
+  quoteSubjectDeselected.clear();
+  quoteSelection.clear();
+  quoteDeselected.clear();
+  quoteHidePrice=false;
+  quoteZoom=null;
+  renderQuoteLevelPicks();
+  $('quoteOverlay').hidden=false;
+  $('quoteCalendars').scrollLeft=0;
+  applyQuoteZoom();
+  setQuoteExportStatus('');
+  handleQuoteDateChange();
+}
+let quoteRangeRequest=0;
+function closeQuote(){
+  ++quoteRangeRequest;
+  $('quoteOverlay').hidden=true;
+}
 function setQuoteError(msg=''){const el=$('quoteError');el.textContent=msg;el.classList.toggle('show',!!msg)}
-async function handleQuoteDateChange(){if(quoteBusy)return;const r=quoteRange();if(!r){setQuoteError('Finish date must be on or after the start date.');return}setQuoteError('');await ensureQuoteRangeLoaded(false);syncQuoteSelection();renderQuote()}
-async function ensureQuoteRangeLoaded(initial=false){
-  const r=quoteRange();if(!r)return;quoteBusy=true;const oldHeadline=$('quoteDiscountHeadline').textContent;$('quoteDiscountHeadline').textContent='Loading calendar range…';
-  try{await fetchRangeAndMerge(r.start,r.endExclusive,{silent:true,renderMain:false});if(initial)quoteDeselected.clear()}
-  catch(err){console.error(err);setQuoteError(err.message)}finally{quoteBusy=false;$('quoteDiscountHeadline').textContent=oldHeadline}
+function setQuoteExportDisabled(disabled){
+  for(const id of ['quoteCopyPng','quoteDownloadPng','quoteCopyMessage'])$(id).disabled=disabled;
+}
+function refreshQuote(){
+  updateQuoteStudentOptions();
+  syncQuoteSelection();
+  renderQuote();
+}
+async function handleQuoteDateChange(){
+  const request=++quoteRangeRequest,range=quoteRange();
+  setQuoteExportDisabled(true);
+  if(!range){setQuoteError('Finish date must be on or after the start date.');return}
+  setQuoteError('');
+  refreshQuote();
+  $('quoteDiscountHeadline').textContent='Loading calendar range…';
+  try{
+    const incoming=await requestCalendarRange(range.start,range.endExclusive);
+    if(request!==quoteRangeRequest)return;
+    mergeRangeEvents(range.start,range.endExclusive,incoming);
+    setQuoteExportDisabled(false);
+  }catch(err){
+    if(request!==quoteRangeRequest)return;
+    console.error(err);
+    setQuoteError(err.message);
+  }
+  refreshQuote();
 }
 function toggleQuoteEvent(id){if(quoteSelection.has(id)){quoteSelection.delete(id);quoteDeselected.add(id)}else{quoteSelection.add(id);quoteDeselected.delete(id)}renderQuote()}
-function monthSequenceForRange(start,end){const out=[];let d=new Date(start.getFullYear(),start.getMonth(),1),last=new Date(end.getFullYear(),end.getMonth(),1);while(d<=last){out.push({y:d.getFullYear(),m:d.getMonth()+1});d=new Date(d.getFullYear(),d.getMonth()+1,1)}return out}
 let toastTimer=0;
 function showToast(message){const el=$('appToast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1700)}
-function monthCropWindow(y,m,events,range){const days=new Date(y,m,0).getDate(),offset=(new Date(y,m-1,1).getDay()+6)%7;let minRow=Infinity,maxRow=-1,minCol=Infinity,maxCol=-1;for(let d=1;d<=days;d++){const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,date=parseLocalDate(ds);if(date<range.start||date>=range.endExclusive)continue;const hasEvents=events.some(e=>eventDateKey(e)===ds);if(!hasEvents)continue;const idx=offset+d-1,row=Math.floor(idx/7),col=idx%7;minRow=Math.min(minRow,row);maxRow=Math.max(maxRow,row);minCol=Math.min(minCol,col);maxCol=Math.max(maxCol,col)}
-  if(maxRow<0){const rows=Math.ceil((offset+days)/7);return {days,offset,startRow:0,endRow:rows-1,startCol:0,endCol:6,visibleRows:rows,visibleCols:7}}
-  return {days,offset,startRow:minRow,endRow:maxRow,startCol:minCol,endCol:maxCol,visibleRows:maxRow-minRow+1,visibleCols:maxCol-minCol+1}
-}
-function groupClashes(dayEvents){const groups=[];for(const e of dayEvents){const key=e.allDay?`all-${e.id}`:`${e.start.getTime()}-${e.end.getTime()}`;let g=groups.find(x=>x.key===key);if(!g){g={key,start:e.start,items:[]};groups.push(g)}g.items.push(e)}return groups.sort((a,b)=>a.start-b.start)}
-function renderQuoteMonth(y,m,eligible,range){
-  const monthName=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(y,m-1,1)),crop=monthCropWindow(y,m,eligible,range),weekdays=['MON','TUE','WED','THU','FRI','SAT','SUN'];
-  let cells='';
-  for(let row=crop.startRow;row<=crop.endRow;row++){
-    for(let colIdx=crop.startCol;colIdx<=crop.endCol;colIdx++){
-      const idx=row*7+colIdx,d=idx-crop.offset+1;
-      if(d<1||d>crop.days){cells+='<div class="mini-day out-range"></div>';continue}
-      const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,date=parseLocalDate(ds),weekday=new Intl.DateTimeFormat('en-US',{weekday:'short'}).format(new Date(y,m-1,d)).toUpperCase(),inRange=date>=range.start&&date<range.endExclusive,dayEvents=inRange?eligible.filter(e=>eventDateKey(e)===ds):[];
-      cells+=`<div class="mini-day${inRange?'':' out-range'}"><div class="mini-date"><span>${d} ${weekday}</span></div><div class="mini-events">`;
-      if(inRange&&dayEvents.length){for(const g of groupClashes(dayEvents)){const multi=g.items.length>1;cells+=`<div class="mini-slot${multi?' multi':''}"${multi?` style="--slot-count:${g.items.length}"`:''}>`;for(const e of g.items){const selected=quoteSelection.has(e.id),rate=e.rate==null?'unpriced':`฿${e.rate}/hr`;cells+=`<button type="button" class="mini-lesson q-${e.teacher}${selected?'':' off'}" data-quote-event="${esc(e.id)}" title="${esc(quoteEventDisplay(e))} · ${rate}"><span class="lesson-name">${esc(quoteEventLabel(e))}</span><span class="lesson-time">${eventTime(e).replace('–','-')}</span></button>`}cells+='</div>'}}
-      else if(inRange)cells+='<span class="mini-empty"></span>';
-      cells+='</div></div>';
+const QUOTE_WEEKDAYS=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+const quoteMonthFormat=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'});
+function groupClashes(dayEvents){
+  const groups=[];
+  let timedGroup,latestEnd=-Infinity;
+  for(const event of dayEvents){
+    if(event.allDay){groups.push([event]);continue}
+    if(event.start>=latestEnd){
+      timedGroup=[];
+      groups.push(timedGroup);
     }
+    timedGroup.push(event);
+    latestEnd=Math.max(latestEnd,event.end.getTime());
   }
-  const weekdayLabels=weekdays.slice(crop.startCol,crop.endCol+1).map(d=>`<span>${d}</span>`).join('');
-  return `<section class="quote-month"><div class="quote-month-title">${monthName}</div><div class="mini-weekdays" style="grid-template-columns:repeat(${crop.visibleCols},var(--quote-day-width))">${weekdayLabels}</div><div class="mini-calendar" style="grid-template-columns:repeat(${crop.visibleCols},var(--quote-day-width))">${cells}</div></section>`;
+  return groups;
+}
+function quoteCalendarMonths(range,lessons){
+  const byDay=new Map();
+  for(const lesson of lessons){
+    const date=eventDateKey(lesson);
+    if(!byDay.has(date))byDay.set(date,[]);
+    byDay.get(date).push(lesson);
+  }
+  const firstDate=isoDateLocal(range.start),lastDate=isoDateLocal(range.end);
+  const [firstYear,firstMonth]=firstDate.split('-').map(Number);
+  const months=[];
+  for(let month=new Date(firstYear,firstMonth-1,1);;month=new Date(month.getFullYear(),month.getMonth()+1,1)){
+    const year=month.getFullYear(),monthIndex=month.getMonth();
+    const prefix=`${year}-${String(monthIndex+1).padStart(2,'0')}`;
+    if(prefix>lastDate.slice(0,7))break;
+    const days=new Date(year,monthIndex+1,0).getDate(),offset=(month.getDay()+6)%7;
+    const firstDay=prefix===firstDate.slice(0,7)?Number(firstDate.slice(8)):1;
+    const lastDay=prefix===lastDate.slice(0,7)?Number(lastDate.slice(8)):days;
+    const weeks=[];
+    for(let row=Math.floor((offset+firstDay-1)/7);row<=Math.floor((offset+lastDay-1)/7);row++){
+      weeks.push(QUOTE_WEEKDAYS.map((weekday,col)=>{
+        const day=row*7+col-offset+1;
+        if(day<1||day>days)return null;
+        const date=`${prefix}-${String(day).padStart(2,'0')}`;
+        return {label:`${day} ${weekday}`,inRange:day>=firstDay&&day<=lastDay,groups:groupClashes(byDay.get(date)||[])};
+      }));
+    }
+    months.push({title:quoteMonthFormat.format(month),weeks});
+  }
+  return months;
+}
+function renderQuoteMonth({title,weeks}){
+  const dayLabels=QUOTE_WEEKDAYS.map(day=>`<span>${day}</span>`).join('');
+  const cells=weeks.flat().map(day=>{
+    if(!day)return '<div class="mini-day out-range"></div>';
+    const slots=day.groups.map(group=>{
+      const lessons=group.map(event=>{
+        const selected=quoteSelection.has(event.id),rate=event.rate==null?'unpriced':`฿${event.rate}/hr`;
+        const label=quoteEventLabel(event),time=quoteTime(event);
+        return `<button type="button" class="mini-lesson q-${event.teacher}${selected?'':' off'}" aria-pressed="${selected}" data-quote-event="${esc(event.id)}" title="${esc(label)} | ${esc(time)} · ${rate}"><span>${esc(label)}</span><span class="lesson-time">${esc(time)}</span></button>`;
+      }).join('');
+      return `<div class="mini-slot${group.length>1?' multi':''}">${lessons}</div>`;
+    }).join('');
+    return `<div class="mini-day${day.inRange?'':' out-range'}"><div class="mini-date">${day.label}</div><div class="mini-events">${slots}</div></div>`;
+  }).join('');
+  return `<section class="quote-month"><div class="quote-month-title">${title}</div><div class="mini-weekdays">${dayLabels}</div><div class="mini-calendar">${cells}</div></section>`;
 }
 function quoteSelectedEvents(){return quoteEligibleEvents().filter(e=>quoteSelection.has(e.id))}
 function canvasRoundRect(ctx,x,y,w,h,r,fill,stroke){
   const rr=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath();
   if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}
 }
-function canvasEllipsis(ctx,text,maxWidth){let s=String(text??'');if(ctx.measureText(s).width<=maxWidth)return s;while(s.length>1&&ctx.measureText(s+'…').width>maxWidth)s=s.slice(0,-1);return s+'…'}
 function fitCanvasFontSize(ctx,text,maxWidth,{max=22,min=12,weight=850,family='Inter, Arial, sans-serif'}={}){const s=String(text??'');let size=max;for(;size>min;size--){ctx.font=`${weight} ${size}px ${family}`;if(ctx.measureText(s).width<=maxWidth)break}ctx.font=`${weight} ${size}px ${family}`;return size}
 function quoteTeacherCanvasStyle(teacher){
   return {Tuang:['#ffe4e6','#fda4af','#9f1239'],Boom:['#fef3c7','#facc15','#854d0e'],Lek:['#fed7aa','#fb923c','#9a3412'],Mint:['#fce7f3','#f9a8d4','#9d174d'],Baipak:['#dbeafe','#93c5fd','#1e40af'],Base:['#dcfce7','#86efac','#166534'],Unknown:['#eef0ff','#aeb8ff','#2437a6']}[teacher]||['#eef0ff','#aeb8ff','#2437a6'];
 }
-function quoteCanvasMonthMetrics(y,m,selected,layout,range){
-  const crop=monthCropWindow(y,m,selected,range);let maxGroups=0;
-  for(let d=1;d<=crop.days;d++){const ds=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,g=groupClashes(selected.filter(e=>eventDateKey(e)===ds));maxGroups=Math.max(maxGroups,g.length)}
-  const rowH=Math.max(220,42+maxGroups*(layout.boxH+layout.eventGap)+12);return {...crop,rowH,height:64+crop.visibleRows*(rowH+12),width:crop.visibleCols*layout.col+Math.max(0,crop.visibleCols-1)*8};
+const QUOTE_PNG={col:224,gap:8,cellPad:8,slotGap:6,scale:4};
+function wrapCanvasText(ctx,text,width){
+  const lines=[];
+  let line='';
+  for(const word of text.split(/\s+/)){
+    const combined=line?`${line} ${word}`:word;
+    if(ctx.measureText(combined).width<=width){line=combined;continue}
+    if(line)lines.push(line);
+    line='';
+    for(const letter of word){
+      if(line&&ctx.measureText(line+letter).width>width){
+        lines.push(line);
+        line='';
+      }
+      line+=letter;
+    }
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+function measureQuotePngMonth(ctx,{title,weeks}){
+  const {col,cellPad,slotGap}=QUOTE_PNG;
+  const rows=weeks.map(week=>{
+    const days=week.map(day=>{
+      if(!day)return null;
+      const slots=[];
+      for(const group of day.groups){
+        for(let i=0;i<group.length;i+=2){
+          const lessons=group.slice(i,i+2),clash=group.length>1;
+          const width=(col-2*cellPad-(clash?slotGap:0))/(clash?2:1);
+          const font=clash?'850 18px Inter, Arial, sans-serif':'850 23px Inter, Arial, sans-serif';
+          const lineHeight=clash?22:28;
+          ctx.font=font;
+          const cards=lessons.map(event=>({event,lines:wrapCanvasText(ctx,quotePngEventLabel(event),width-12)}));
+          const height=30+Math.max(...cards.map(card=>card.lines.length))*lineHeight;
+          slots.push({cards,width,font,lineHeight,height,clash});
+        }
+      }
+      const height=44+slots.reduce((sum,slot)=>sum+slot.height+slotGap,0);
+      return {...day,slots,height};
+    });
+    return {days,height:Math.max(64,...days.map(day=>day?.height??0))};
+  });
+  return {title,rows,height:66+rows.reduce((sum,row)=>sum+row.height+12,0)+22};
+}
+function drawQuotePngMonth(ctx,month,x0,y){
+  const {col,gap,cellPad,slotGap}=QUOTE_PNG;
+  ctx.fillStyle='#344054';ctx.font='850 26px Inter, Arial, sans-serif';ctx.fillText(month.title,x0,y+24);
+  y+=44;
+  ctx.fillStyle='#667085';ctx.font='800 13px Inter, Arial, sans-serif';
+  QUOTE_WEEKDAYS.forEach((day,i)=>ctx.fillText(day,x0+i*(col+gap)+(col-ctx.measureText(day).width)/2,y+8));
+  y+=22;
+  for(const row of month.rows){
+    row.days.forEach((day,i)=>{
+      const x=x0+i*(col+gap);
+      canvasRoundRect(ctx,x,y,col,row.height,11,day?.inRange?'#fff':'#fafafa','#dfe3ea');
+      if(!day)return;
+      ctx.fillStyle=day.inRange?'#475467':'#98a2b3';ctx.font='900 18px Inter, Arial, sans-serif';
+      ctx.fillText(day.label,x+cellPad,y+24);
+      let slotY=y+36;
+      for(const slot of day.slots){
+        slot.cards.forEach(({event,lines},index)=>{
+          const cardX=x+cellPad+index*(slot.width+slotGap);
+          const [fill,stroke,color]=quoteTeacherCanvasStyle(event.teacher);
+          canvasRoundRect(ctx,cardX,slotY,slot.width,slot.height,7,fill,stroke);
+          ctx.fillStyle=color;ctx.font=slot.font;
+          lines.forEach((line,j)=>ctx.fillText(line,cardX+6,slotY+slot.lineHeight+j*slot.lineHeight));
+          ctx.font=slot.clash?'800 15px Inter, Arial, sans-serif':'800 19px Inter, Arial, sans-serif';
+          ctx.fillText(quoteTime(event),cardX+6,slotY+slot.height-10,slot.width-12);
+        });
+        slotY+=slot.height+slotGap;
+      }
+    });
+    y+=row.height+12;
+  }
 }
 function renderQuotePngCanvas(){
   const range=quoteRange();if(!range)throw new Error('Choose a valid quotation date range first.');
-  const selected=quoteSelectedEvents(),metrics=computeQuoteMetrics(selected),{priced,hours,subtotal,rateUsed,discount,total,unpriced,manualRate,autoRate}=metrics,layout=computeQuoteAutoLayout(selected);
-  const months=monthSequenceForRange(range.start,range.end),monthMetrics=months.map(x=>({...x,...quoteCanvasMonthMetrics(x.y,x.m,selected,layout,range)})).filter(x=>x.visibleRows>0&&x.visibleCols>0);
-  const gap=8,x0=55,col=layout.col,maxMonthWidth=Math.max(0,...monthMetrics.map(x=>x.width)),calendarWidth=maxMonthWidth,W=Math.max(1000,110+calendarWidth),SCALE=4,headerH=128,topH=quoteHidePrice?188:306,summaryH=quoteHidePrice?0:300,bottomPad=54,monthTotal=monthMetrics.reduce((s,x)=>s+x.height+30,0),H=topH+monthTotal+summaryH+bottomPad;
-  const canvas=document.createElement('canvas');canvas.width=W*SCALE;canvas.height=H*SCALE;const ctx=canvas.getContext('2d');ctx.scale(SCALE,SCALE);ctx.textBaseline='alphabetic';
+  const selected=quoteSelectedEvents();
+  const {priced,hours,subtotal,rateUsed,discount,total,unpriced,manualRate,autoRate}=computeQuoteMetrics(selected);
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  const months=quoteCalendarMonths(range,selected).map(month=>measureQuotePngMonth(ctx,month));
+  const {col,gap,scale}=QUOTE_PNG,headerH=128,calendarY=quoteHidePrice?158:276;
+  const W=110+QUOTE_WEEKDAYS.length*col+(QUOTE_WEEKDAYS.length-1)*gap;
+  const H=calendarY+months.reduce((sum,month)=>sum+month.height,0)+(quoteHidePrice?54:300);
+  canvas.width=W*scale;
+  canvas.height=H*scale;
+  ctx.scale(scale,scale);
+  ctx.textBaseline='alphabetic';
   ctx.fillStyle='#f6f7fb';ctx.fillRect(0,0,W,H);ctx.fillStyle='#101828';ctx.fillRect(0,0,W,headerH);
-  const mainTitle=quoteRenderedTitle(range);ctx.fillStyle='#fff';fitCanvasFontSize(ctx,mainTitle,W-110,{max:46,min:28,weight:850,family:"Tahoma, 'Noto Sans Thai', Arial, sans-serif"});ctx.fillText(mainTitle,55,77);
+  const mainTitle=quoteRenderedTitle(range);ctx.fillStyle='#fff';fitCanvasFontSize(ctx,mainTitle,W-110,{max:46,min:28,weight:850,family:"Tahoma, 'Noto Sans Thai', Arial, sans-serif"});ctx.fillText(mainTitle,55,77,W-110);
   const pct=Math.round(rateUsed*100),autoPct=Math.round(autoRate*100),contentW=W-110;
   if(!quoteHidePrice){
     canvasRoundRect(ctx,55,150,contentW,104,18,'#fff9e8','#f3c15f');ctx.fillStyle='#8a5800';ctx.font='850 31px Inter, Arial, sans-serif';ctx.fillText(manualRate!=null?`Manual discount ${pct}%`:pct?`Automatic discount ${pct}%`:'Standard course pricing',80,192);ctx.font='550 18px Inter, Arial, sans-serif';ctx.fillText(manualRate!=null?`Manual discount overrides the automatic ${autoPct}% rate.`:pct?`${pct}% is applied automatically to this selected basket.`:'10% from ฿5,000 · 15% from ฿10,000.',80,224);
   }
 
-  let y=quoteHidePrice?158:276;const weekdays=['MON','TUE','WED','THU','FRI','SAT','SUN'];
-  for(const mm of monthMetrics){
-    ctx.fillStyle='#344054';ctx.font='850 26px Inter, Arial, sans-serif';ctx.fillText(new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(mm.y,mm.m-1,1)),55,y+24);y+=44;
-    ctx.fillStyle='#98a2b3';ctx.font='800 13px Inter, Arial, sans-serif';weekdays.slice(mm.startCol,mm.endCol+1).forEach((d,i)=>{const tw=ctx.measureText(d).width;ctx.fillText(d,x0+i*(col+gap)+(col-tw)/2,y+8)});y+=22;
-    for(let row=mm.startRow;row<=mm.endRow;row++){
-      for(let colIdx=mm.startCol;colIdx<=mm.endCol;colIdx++){
-        const x=x0+(colIdx-mm.startCol)*(col+gap),cy=y+(row-mm.startRow)*(mm.rowH+12),idx=row*7+colIdx,d=idx-mm.offset+1;
-        if(d<1||d>mm.days){canvasRoundRect(ctx,x,cy,col,mm.rowH,11,'#fafafa','#dfe3ea');continue}
-        canvasRoundRect(ctx,x,cy,col,mm.rowH,11,'#fff','#dfe3ea');
-        const wd=new Intl.DateTimeFormat('en-US',{weekday:'short'}).format(new Date(mm.y,mm.m-1,d)).toUpperCase();ctx.fillStyle='#475467';ctx.font='900 18px Inter, Arial, sans-serif';ctx.fillText(`${d} ${wd}`,x+8,cy+24);
-        const ds=`${mm.y}-${String(mm.m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,groups=groupClashes(selected.filter(e=>eventDateKey(e)===ds));let ey=cy+36,maxGroups=6;groups.slice(0,maxGroups).forEach(g=>{const items=g.items,innerX=x+layout.cellPad,innerW=col-layout.cellPad*2,sg=layout.clashGap,sw=Math.floor((innerW-sg*Math.max(0,items.length-1))/items.length);let cursor=innerX;items.forEach((e,j)=>{const bx=cursor,[fill,stroke,color]=quoteTeacherCanvasStyle(e.teacher),boxH=layout.boxH;canvasRoundRect(ctx,bx,ey,sw,boxH,7,fill,stroke);ctx.save();ctx.beginPath();ctx.rect(bx+4,ey+3,Math.max(1,sw-8),boxH-6);ctx.clip();ctx.fillStyle=color;const title=quoteEventLabel(e),time=eventTime(e).replace('–','-');fitCanvasFontSize(ctx,title,sw-12,{max:layout.titleFont,min:15,weight:850});ctx.fillText(title,bx+6,ey+32);fitCanvasFontSize(ctx,time,sw-12,{max:layout.timeFont,min:15,weight:800});ctx.fillText(time,bx+6,ey+62);ctx.restore();cursor+=sw+sg});ey+=layout.boxH+layout.eventGap});if(groups.length>maxGroups){ctx.fillStyle='#667085';ctx.font='700 10px Inter, Arial, sans-serif';ctx.fillText(`+${groups.length-maxGroups} more`,x+8,Math.min(cy+mm.rowH-8,ey+9))}
-      }
-    }
-    y+=mm.visibleRows*(mm.rowH+12)+22;
+  let y=calendarY;
+  for(const month of months){
+    drawQuotePngMonth(ctx,month,55,y);
+    y+=month.height;
   }
   if(!quoteHidePrice){
     const sy=y+4,cardGap=12,cardW=(contentW-cardGap*2)/3;[['Selected periods',String(selected.length)],['Total hours',hours.toFixed(1)],['Standard subtotal',money(subtotal)]].forEach((it,i)=>{const x=55+i*(cardW+cardGap);canvasRoundRect(ctx,x,sy,cardW,112,15,'#fff','#dfe3ea');ctx.fillStyle='#667085';ctx.font='800 14px Inter, Arial, sans-serif';ctx.fillText(it[0].toUpperCase(),x+20,sy+30);ctx.fillStyle='#172033';ctx.font='900 32px Inter, Arial, sans-serif';ctx.fillText(it[1],x+20,sy+78)});
@@ -438,15 +718,52 @@ function renderQuotePngCanvas(){
 }
 function setQuoteExportStatus(text){const el=$('quoteExportStatus');if(el)el.textContent=text}
 function quotePngFilename(){const r=quoteRange(),s=r?isoDateLocal(r.start):'start',e=r?isoDateLocal(r.end):'end';return `Infinia_calendar_quote_${s}_to_${e}.png`}
-function downloadQuotePng(canvas){try{const c=canvas||renderQuotePngCanvas(),a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=quotePngFilename();document.body.appendChild(a);a.click();a.remove();setQuoteExportStatus('PNG downloaded ✓');showToast('Downloaded PNG ✓')}catch(err){console.error(err);setQuoteExportStatus(err.message||'PNG export failed');showToast(err.message||'PNG export failed')}}
+function quotePngBlob(){
+  const canvas=renderQuotePngCanvas();
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not render PNG. Try a shorter date range.')),'image/png'));
+}
+function saveQuotePng(blob){
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;
+  link.download=quotePngFilename();
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function reportQuotePngError(err){
+  console.error(err);
+  const message=err.message||'PNG export failed';
+  setQuoteExportStatus(message);
+  showToast(message);
+}
+async function downloadQuotePng(){
+  try{
+    saveQuotePng(await quotePngBlob());
+    setQuoteExportStatus('PNG downloaded ✓');
+    showToast('Downloaded PNG ✓');
+  }catch(err){reportQuotePngError(err)}
+}
 async function copyQuotePng(){
-  try{const canvas=renderQuotePngCanvas(),blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not render PNG.')),'image/png'));if(!navigator.clipboard?.write||typeof ClipboardItem==='undefined')throw new Error('Clipboard image copy is not supported in this browser.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);setQuoteExportStatus('PNG copied to clipboard ✓');showToast('Copied PNG to clipboard ✓')}
-  catch(err){console.warn(err);const canvas=renderQuotePngCanvas();downloadQuotePng(canvas);setQuoteExportStatus('Clipboard blocked — PNG downloaded instead');showToast('Clipboard blocked — downloaded PNG instead')}
+  try{
+    const png=quotePngBlob();
+    try{
+      await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+      setQuoteExportStatus('PNG copied to clipboard ✓');
+      showToast('Copied PNG to clipboard ✓');
+    }catch{
+      saveQuotePng(await png);
+      setQuoteExportStatus('Clipboard blocked — PNG downloaded instead');
+      showToast('Clipboard blocked — downloaded PNG instead');
+    }
+  }catch(err){reportQuotePngError(err)}
 }
 const THAI_MONTHS_SHORT=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const THAI_WEEKDAYS=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 function thaiShortDate(date,withWeekday=false){
-  const d=new Date(date),day=d.getDate(),month=THAI_MONTHS_SHORT[d.getMonth()],yy=String(d.getFullYear()+543).slice(-2),wd=THAI_WEEKDAYS[d.getDay()];return `${withWeekday?wd+' ':''}${day} ${month}${yy}`;
+  const d=new Date(isoDateLocal(date)+'T00:00:00Z');
+  const day=d.getUTCDate(),month=THAI_MONTHS_SHORT[d.getUTCMonth()],yy=String(d.getUTCFullYear()+543).slice(-2),wd=THAI_WEEKDAYS[d.getUTCDay()];
+  return `${withWeekday?wd+' ':''}${day} ${month}${yy}`;
 }
 function messageSubjectLabel(event){
   const t=String(event.title||'').toLowerCase();
@@ -489,7 +806,7 @@ function updateMessagePreview(){
 }
 function openMessageDialog(){
   if(!quoteSelectedEvents().length){setQuoteExportStatus('Select at least one lesson before creating a message.');return}
-  $('messageStudentName').value='';$('messageSenderGender').value='male';$('messageIncludePricing').checked=false;$('messageStatus').textContent='';$('messageOverlay').hidden=false;updateMessagePreview();setTimeout(()=>$('messageStudentName').focus(),0);
+  $('messageStudentName').value=quoteStudentTitle();$('messageSenderGender').value='male';$('messageIncludePricing').checked=false;$('messageStatus').textContent='';$('messageOverlay').hidden=false;updateMessagePreview();setTimeout(()=>$('messageStudentName').focus(),0);
 }
 function closeMessageDialog(){$('messageOverlay').hidden=true}
 async function writeTextClipboard(text){
@@ -504,7 +821,9 @@ function renderQuote(){
   const r=quoteRange();if(!r){setQuoteError('Finish date must be on or after the start date.');return}const eligible=quoteEligibleEvents(),selected=eligible.filter(e=>quoteSelection.has(e.id)),m=computeQuoteMetrics(selected),{hours,subtotal,rateUsed,discount,total,unpriced,manualRate,autoRate}=m;
   renderQuoteSubjectPicks();
   $('quoteHidePrice').classList.toggle('active',quoteHidePrice);$('quoteHidePrice').setAttribute('aria-pressed',String(quoteHidePrice));$('quoteHidePrice').textContent=quoteHidePrice?'Hide Price ✓':'Hide Price';
-  $('quoteCalendars').innerHTML=monthSequenceForRange(r.start,r.end).map(x=>renderQuoteMonth(x.y,x.m,eligible,r)).join('');applyQuoteAutoLayout(eligible);$('quoteCalendars').querySelectorAll('[data-quote-event]').forEach(btn=>btn.onclick=()=>toggleQuoteEvent(btn.dataset.quoteEvent));
+  const grid=$('quoteCalendarGrid');
+  grid.innerHTML=quoteCalendarMonths(r,eligible).map(renderQuoteMonth).join('');
+  grid.querySelectorAll('[data-quote-event]').forEach(btn=>btn.onclick=()=>toggleQuoteEvent(btn.dataset.quoteEvent));
   $('quotePreviewCount').textContent=`${selected.length} selected`;$('quotePeriods').textContent=selected.length;$('quoteHours').textContent=hours.toFixed(1);$('quoteGross').textContent=money(subtotal);$('quoteStandardPrice').textContent=money(subtotal);$('quoteStandardBreakdown').textContent=m.priced.length?`${m.priced.length} priced lesson${m.priced.length===1?'':'s'} · ${hours.toFixed(1)} total hours${unpriced?` · ${unpriced} unpriced excluded`:''}`:'No selected priced lessons.';
   if(manualRate!=null){$('quoteDiscountHeadline').textContent=`${Math.round(manualRate*100)}% manual discount`;$('quoteDiscountHelp').textContent=`Manual discount overrides the automatic ${Math.round(autoRate*100)}% rate.`;$('quoteFinalTitle').textContent=`Quotation total after ${Math.round(manualRate*100)}% manual discount`;$('quoteFinalBreakdown').textContent=`${money(subtotal)} − ${money(discount)} manual discount = ${money(total)}`;$('quoteFinalPromo').textContent=`${Math.round(manualRate*100)}% manual discount`;}
   else{$('quoteDiscountHeadline').textContent=`${Math.round(autoRate*100)}% automatic discount`;$('quoteDiscountHelp').textContent='10% for subtotal ≥ ฿5,000 · 15% for subtotal ≥ ฿10,000.';$('quoteFinalTitle').textContent=autoRate?`Quotation total after ${Math.round(autoRate*100)}% discount`:'Quotation total';$('quoteFinalBreakdown').textContent=autoRate?`${money(subtotal)} − ${money(discount)} automatic discount = ${money(total)}`:`Subtotal ${money(subtotal)}. Discount begins at ฿5,000.`;$('quoteFinalPromo').textContent=`${Math.round(autoRate*100)}% discount`;}
