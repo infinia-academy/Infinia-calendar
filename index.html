@@ -440,6 +440,7 @@ function handleQuoteStudentChange(){
   if(!quotePathwaysCustomized)quoteLevels=new Set(quoteStudent?[]:LEVELS);
   $('quoteStudentSearch').value='';
   updateQuoteStudentOptions();
+  $('quoteStudentNames').value=quoteStudentOptions.get(quoteStudent)||'';
   renderQuoteLevelPicks();
   syncQuoteSelection();
   renderQuote();

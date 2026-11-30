@@ -154,7 +154,7 @@ The website login is a lightweight client-side gate. The private data boundary r
 
 The quotation preview keeps pathway labels and has **−** and **+** controls that resize only the preview calendar. **Copy PNG** and **Download PNG** export the selected range at 4× scale. Each week includes Monday through Sunday, with empty days intact and lesson labels such as `Math by Kru Tuang`. Clipboard copy falls back to a PNG download if the browser blocks image clipboard access.
 
-Use **Student from Google Calendar** to search names from the events' `Students:` sections in the selected date range. Choosing a student includes the lessons that list them. Add pathways to compare schedules and see overlaps side by side. A lesson that matches both filters appears and counts once. The selected name is used in the PNG title unless a custom title name is entered.
+Use **Student from Google Calendar** to search names from the events' `Students:` sections in the selected date range. Choosing a student includes the lessons that list them and fills the editable PNG title name field. Add pathways to compare schedules and see overlaps side by side. A lesson that matches both filters appears and counts once.
 
 
 ## Parent message copy
