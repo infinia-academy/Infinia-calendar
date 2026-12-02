@@ -148,9 +148,11 @@ PY
 
 Replace `websiteLoginPasswordSha256` in `config.js` with the output.
 
+On a trusted device, select **Keep me signed in on this device** to remember the website login for up to 30 days. **Log out** clears the remembered login.
+
 ## Security boundary
 
-The website login is a lightweight client-side gate. The private data boundary remains Google OAuth: without a valid short-lived Calendar token for the allowed Google account, private events cannot be fetched. Google API/OAuth responses are never service-worker cached.
+The website login is a lightweight client-side gate. Loading private events requires a valid short-lived Google Calendar token for the allowed Google account. Tokens stay in memory, and Google API/OAuth responses are never service-worker cached. When access expires, use **Reconnect Google Calendar** from the calendar or an open quotation. Google only asks for consent when it needs it.
 
 
 ## Quotation PNG export

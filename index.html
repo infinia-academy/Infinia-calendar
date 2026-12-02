@@ -65,6 +65,9 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
 .message-overlay{position:fixed;inset:0;background:#10182888;z-index:110;display:grid;place-items:center;padding:14px}.message-modal{width:min(620px,100%);background:#fff;border-radius:16px;border:1px solid #ffffff66;box-shadow:0 24px 64px #10182855;overflow:hidden}.message-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:17px 20px 13px;border-bottom:1px solid var(--line)}.message-head h3{margin:0 0 3px;font-size:19px}.message-head p{margin:0;color:var(--muted);font-size:11px}.message-close{border:0;background:#f2f4f7;color:#475467;width:34px;height:34px;border-radius:9px;font-size:22px}.message-body{padding:18px 20px 20px;display:grid;gap:14px}.message-field{display:grid;gap:6px}.message-field label,.message-label{font-size:12px;font-weight:800;color:#475467}.message-field input[type=text],.message-field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--text);font-size:14px}.message-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fafbff}.message-toggle-copy strong{display:block;font-size:12px}.message-toggle-copy span{display:block;color:var(--muted);font-size:10.5px;margin-top:2px}.switch{position:relative;width:46px;height:26px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.switch-slider{position:absolute;inset:0;border-radius:999px;background:#d0d5dd;transition:.18s}.switch-slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:.18s}.switch input:checked+.switch-slider{background:var(--accent)}.switch input:checked+.switch-slider:before{transform:translateX(20px)}.message-preview{width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:11px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#344054;background:#fafafa}.message-actions{display:flex;justify-content:flex-end;gap:8px;align-items:center}.message-status{margin-right:auto;font-size:10.5px;color:var(--muted)}.app-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#172033;color:#fff;padding:12px 16px;border-radius:12px;font:700 13px/1.3 Inter, Arial, sans-serif;box-shadow:0 10px 30px rgba(16,24,40,.22);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:200}.app-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 .login-shell{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(180deg,#101828 0 38%,#f6f7fb 38%)}.login-card{width:min(430px,100%);background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:26px;box-shadow:0 20px 60px #10182835}.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}.login-mark{width:42px;height:42px;border-radius:12px;background:#3448c5;color:#fff;display:grid;place-items:center;font-weight:900}.login-card h1{font-size:21px;margin:0}.login-card p{font-size:12px;color:var(--muted);margin:3px 0 0}.login-field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.login-field label{font-size:12px;font-weight:750;color:#475467}.login-field input{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;outline:none}.login-field input:focus{border-color:#8090f2;box-shadow:0 0 0 3px #3448c51a}.login-submit{width:100%;border:0;background:#3448c5;color:#fff;border-radius:10px;padding:11px 14px;font-weight:800;margin-top:6px}.login-error{font-size:12px;color:var(--danger);margin-top:10px;min-height:18px}.login-foot{font-size:10.5px;color:#98a2b3;line-height:1.4;margin-top:14px}
+.login-remember{display:flex;align-items:center;gap:8px;margin:14px 0 8px;color:#475467;font-size:13px}
+.login-remember input{margin:0;width:16px;height:16px;accent-color:var(--accent)}
+.quote-reconnect{margin-top:8px}
 @media(max-width:900px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.dow{display:none}.day{min-height:130px}.quote-grid{grid-template-columns:1fr}.quote-field.full{grid-column:1}.quote-summary,.quote-pricing{grid-template-columns:1fr}}
 @media(max-width:680px){.quote-student-picker{grid-template-columns:minmax(0,1fr)}.quote-body{padding:14px}.quote-head{padding:14px}.pathway-chip{font-size:11px}}
 @media(max-width:560px){.calendar{grid-template-columns:1fr}.wrap{padding:10px}.day{min-height:auto}.toolbar{align-items:stretch}.tabs{width:100%}.tab{flex:1}.toolbar select,.level-picker,.level-picker-btn{width:100%;min-width:0}.level-menu{width:100%}.spacer{display:none}.month-nav{width:100%;justify-content:center}.header-inner{align-items:flex-start}.header-actions{max-width:55%}}
@@ -77,6 +80,7 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
     <div class="login-brand"><div class="login-mark">iA</div><div><h1>Infinia Calendar</h1><p>Internal course calendar</p></div></div>
     <div class="login-field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" required></div>
     <div class="login-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+    <label class="login-remember"><input id="rememberLogin" type="checkbox">Keep me signed in on this device</label>
     <button class="login-submit" type="submit">Log in</button>
     <div id="loginError" class="login-error"></div>
     <div class="login-foot">This website login is separate from Google Calendar authorization. Private calendar data is only requested after Google grants read-only access.</div>
@@ -96,9 +100,10 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
 </header>
 <main class="wrap">
   <div id="configNotice" class="notice error" hidden></div>
+  <div id="fetchNotice" class="notice" role="status" hidden></div>
   <section id="connectCard" class="connect-card">
     <h2>Connect the private teaching calendar</h2>
-    <p>After the internal website login, Google authorization is still required. The site requests read-only calendar access and accepts only the configured Google account.</p>
+    <p>Connect with the configured Google account to load live events. The site requests read-only access.</p>
     <button id="connectGoogleBtn" class="control-btn primary" type="button" disabled>Connect Google Calendar</button>
   </section>
 
@@ -125,7 +130,6 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
       </div>
       <button id="quoteBtn" class="control-btn primary" type="button">Quotation</button>
     </div>
-    <div id="fetchNotice" class="notice" hidden></div>
     <div id="summary" class="summary"></div>
     <div id="legend" class="legend"></div>
     <div class="calendar" id="calendar"></div>
@@ -171,6 +175,7 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
         </div>
       </div>
       <div id="quoteError" class="quote-error"></div>
+      <button id="quoteReconnect" class="control-btn primary quote-reconnect" type="button" hidden>Reconnect Google Calendar</button>
       <div class="quote-export-row">
         <button id="quoteCopyPng" class="quote-export-btn primary" type="button">Copy PNG</button>
         <button id="quoteDownloadPng" class="quote-export-btn" type="button">Download PNG</button>
@@ -247,6 +252,12 @@ const SPECIAL_RATES = [
 ];
 const calendarDateFormat=new Intl.DateTimeFormat('en-CA',{timeZone:C.timezone||'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
 let tokenClient=null,accessToken=null,tokenExpiresAt=0,events=[],eventStore=new Map(),view='overview',currentMonth=startingCalendarMonth(),selectedLevels=new Set(LEVELS),autoRefreshTimer=null;
+const WEBSITE_SESSION_KEY='infiniaCalendarWebsiteLogin';
+const REMEMBERED_WEBSITE_KEY='infiniaCalendarRememberedLogin';
+const WEBSITE_LOGIN_AGE=30*24*60*60*1000;
+const GOOGLE_ACCESS_EXPIRED='Google Calendar access expired. Reconnect to load live events.';
+let googleAuthorizationPending=false,needsCalendarConsent=false,tokenExpiryTimer=null,calendarRequest=0;
+let calendarAccessMessage='Connect Google Calendar to load live events.';
 let quoteStudent='',quoteStudentOptions=new Map(),quotePathwaysCustomized=false,quoteZoom=null;
 let quoteLevels=new Set(LEVELS),quoteSubjects=new Set(),quoteSubjectDeselected=new Set(),quoteSelection=new Set(),quoteDeselected=new Set(),quoteHidePrice=false;
 
@@ -265,70 +276,240 @@ function addDays(d,n){const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return 
 function monthParts(){const [y,m]=currentMonth.split('-').map(Number);return {y,m}}
 function monthBounds(){const {y,m}=monthParts();const next=new Date(Date.UTC(y,m,1));const ny=next.getUTCFullYear(),nm=String(next.getUTCMonth()+1).padStart(2,'0');return {start:new Date(`${y}-${String(m).padStart(2,'0')}-01T00:00:00+07:00`),end:new Date(`${ny}-${nm}-01T00:00:00+07:00`)}}
 function monthTitle(){const {y,m}=monthParts();return new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(y,m-1,1))}
-function changeMonth(delta){const {y,m}=monthParts();const d=new Date(y,m-1+delta,1);currentMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;$('monthLabel').textContent=monthTitle();if(accessToken)fetchCalendarEvents()}
+function changeMonth(delta){const {y,m}=monthParts();const d=new Date(y,m-1+delta,1);currentMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;$('monthLabel').textContent=monthTitle();if(accessToken)fetchCalendarEvents();else render()}
 function setStatus(kind,text){const el=$('googleStatus');el.className='status-chip '+kind;el.querySelector('span').textContent=text}
 function showNotice(text,kind=''){const el=$('fetchNotice');el.textContent=text;el.className='notice'+(kind?' '+kind:'');el.hidden=!text}
 function hashHex(buffer){return [...new Uint8Array(buffer)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 async function sha256(text){return hashHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))}
 
-async function handleLogin(e){
-  e.preventDefault();$('loginError').textContent='';
+function websiteLoginVersion(){
+  return sha256(`infinia-login:${C.websiteLoginEmail}:${C.websiteLoginPasswordSha256}`);
+}
+async function restoreWebsiteLogin(){
+  try{
+    if(sessionStorage.getItem(WEBSITE_SESSION_KEY)==='1')return true;
+    if(sessionStorage.getItem('term2WebsiteLogin')==='1'){
+      sessionStorage.removeItem('term2WebsiteLogin');
+      sessionStorage.setItem(WEBSITE_SESSION_KEY,'1');
+      return true;
+    }
+  }catch{}
+  try{
+    const saved=JSON.parse(localStorage.getItem(REMEMBERED_WEBSITE_KEY));
+    return saved?.expiresAt>Date.now()&&saved.version===await websiteLoginVersion();
+  }catch{return false}
+}
+async function handleLogin(event){
+  event.preventDefault();
+  $('loginError').textContent='';
   const email=$('loginEmail').value.trim().toLowerCase(),password=$('loginPassword').value;
   const digest=await sha256(password);
-  if(email===String(C.websiteLoginEmail||'').toLowerCase() && digest===C.websiteLoginPasswordSha256){
-    sessionStorage.setItem('infiniaCalendarWebsiteLogin','1');showApp();$('loginPassword').value='';
-  }else{$('loginError').textContent='Incorrect email or password.'}
+  if(email!==String(C.websiteLoginEmail||'').toLowerCase()||digest!==C.websiteLoginPasswordSha256){
+    $('loginError').textContent='Incorrect email or password.';
+    return;
+  }
+  try{sessionStorage.setItem(WEBSITE_SESSION_KEY,'1')}catch{}
+  try{
+    if($('rememberLogin').checked){
+      const saved={version:await websiteLoginVersion(),expiresAt:Date.now()+WEBSITE_LOGIN_AGE};
+      localStorage.setItem(REMEMBERED_WEBSITE_KEY,JSON.stringify(saved));
+    }else{
+      localStorage.removeItem(REMEMBERED_WEBSITE_KEY);
+    }
+  }catch{}
+  $('loginPassword').value='';
+  showApp();
 }
-function showApp(){$('loginScreen').hidden=true;$('app').hidden=false;validateConfig();waitForGIS()}
-function logout(){sessionStorage.removeItem('infiniaCalendarWebsiteLogin');if(accessToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(accessToken,()=>{});accessToken=null;location.reload()}
+function showApp(){
+  if(!$('app').hidden)return;
+  $('loginScreen').hidden=true;
+  $('app').hidden=false;
+  validateConfig();
+  waitForGIS();
+}
+function logout(){
+  try{
+    sessionStorage.removeItem(WEBSITE_SESSION_KEY);
+    sessionStorage.removeItem('term2WebsiteLogin');
+  }catch{}
+  try{localStorage.removeItem(REMEMBERED_WEBSITE_KEY)}catch{}
+  if(accessToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(accessToken,()=>{});
+  accessToken=null;
+  location.reload();
+}
 function validateConfig(){const bad=!C.googleOAuthClientId||C.googleOAuthClientId.startsWith('PASTE_');$('configNotice').hidden=!bad;if(bad)$('configNotice').textContent='Setup required: paste your Google OAuth Web Client ID into config.js before Google Calendar can connect.'}
-function waitForGIS(){if(window.google?.accounts?.oauth2){initTokenClient();return}let n=0;const t=setInterval(()=>{if(window.google?.accounts?.oauth2){clearInterval(t);initTokenClient()}else if(++n>100){clearInterval(t);$('connectGoogleBtn').textContent='Google Identity failed to load'}},100)}
+function waitForGIS(){
+  if(window.google?.accounts?.oauth2){initTokenClient();return}
+  let attempts=0;
+  const timer=setInterval(()=>{
+    if(window.google?.accounts?.oauth2){
+      clearInterval(timer);
+      initTokenClient();
+    }else if(++attempts===100){
+      clearInterval(timer);
+      showGoogleAuthorizationError('Google sign-in unavailable','Google sign-in could not load. Check your connection and reload the page.');
+    }
+  },100);
+}
+function updateCalendarConnectionControls(){
+  const connected=!!accessToken,disabled=!tokenClient||googleAuthorizationPending;
+  $('connectCard').hidden=connected;
+  $('quoteReconnect').hidden=connected;
+  $('connectGoogleBtn').disabled=$('quoteReconnect').disabled=disabled;
+  if(!connected)$('refreshBtn').disabled=true;
+}
 function initTokenClient(){
   if(!C.googleOAuthClientId||C.googleOAuthClientId.startsWith('PASTE_'))return;
-  tokenClient=google.accounts.oauth2.initTokenClient({client_id:C.googleOAuthClientId,scope:SCOPES,include_granted_scopes:true,login_hint:C.allowedGoogleAccount||undefined,callback:handleTokenResponse,error_callback:e=>{console.error(e);setStatus('bad','Google authorization failed')}});
-  $('connectGoogleBtn').disabled=false;
+  tokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:C.googleOAuthClientId,scope:SCOPES,include_granted_scopes:true,
+    login_hint:C.allowedGoogleAccount||undefined,callback:handleTokenResponse,error_callback:handleGooglePopupError
+  });
+  updateCalendarConnectionControls();
 }
-function requestGoogleAccess(){if(!tokenClient)return;showNotice('Google will ask you to approve read-only Calendar access. Make sure the Calendar permission is selected.');tokenClient.requestAccessToken({prompt:'consent'})}
-async function handleTokenResponse(resp){
-  if(resp.error){setStatus('bad','Google authorization failed');showNotice(resp.error_description||resp.error,'error');return}
-  const granted=String(resp.scope||'').split(/\s+/).filter(Boolean);const hasCalendar=granted.includes(CALENDAR_SCOPE)||(window.google?.accounts?.oauth2?.hasGrantedAllScopes&&google.accounts.oauth2.hasGrantedAllScopes(resp,CALENDAR_SCOPE));
-  if(!hasCalendar){accessToken=null;setStatus('bad','Calendar permission not granted');showNotice('Google signed you in, but Calendar read-only permission was not granted. Click Connect Google Calendar again and approve the Calendar permission.','error');$('connectCard').hidden=false;$('calendarArea').hidden=true;return}
-  accessToken=resp.access_token;tokenExpiresAt=Date.now()+(Number(resp.expires_in||3600)*1000)-60000;
+function showGoogleAuthorizationError(status,message){
+  setStatus('bad',status);
+  showNotice(message,'error');
+  if(!$('quoteOverlay').hidden)setQuoteError(message);
+}
+function handleGooglePopupError(error){
+  googleAuthorizationPending=false;
+  updateCalendarConnectionControls();
+  const message=error?.type==='popup_failed_to_open'?'Allow pop-ups for this site, then reconnect Google Calendar.'
+    :error?.type==='popup_closed'?'The Google window closed before connecting. Tap the connect button to try again.'
+    :'Could not open Google authorization. Tap the connect button to try again.';
+  showGoogleAuthorizationError('Google Calendar not connected',message);
+}
+function requestGoogleAccess(){
+  if(!tokenClient||googleAuthorizationPending||accessToken)return;
+  googleAuthorizationPending=true;
+  updateCalendarConnectionControls();
+  setStatus('warn','Connecting to Google Calendar…');
+  showNotice('Continue in the Google window.');
+  if(!$('quoteOverlay').hidden)setQuoteError('');
   try{
-    const r=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:`Bearer ${accessToken}`},cache:'no-store'});if(!r.ok)throw new Error('Could not verify Google account');const info=await r.json();
-    if(String(info.email||'').toLowerCase()!==String(C.allowedGoogleAccount||'').toLowerCase()){google.accounts.oauth2.revoke(accessToken,()=>{});accessToken=null;setStatus('bad','Wrong Google account');showNotice(`Google access is restricted to ${C.allowedGoogleAccount}.`,'error');return}
-    setStatus('warn',`Connected: ${info.email} · loading calendar…`);$('connectCard').hidden=true;$('calendarArea').hidden=true;$('refreshBtn').disabled=true;$('monthLabel').textContent=monthTitle();
-    const loaded=await fetchCalendarEvents();if(loaded){$('calendarArea').hidden=false;$('refreshBtn').disabled=false;scheduleAutoRefresh()}else{$('connectCard').hidden=false}
-  }catch(err){console.error(err);setStatus('bad','Account verification failed');showNotice(err.message,'error')}
+    tokenClient.requestAccessToken({prompt:needsCalendarConsent?'consent':''});
+  }catch(error){handleGooglePopupError(error)}
 }
-function scheduleAutoRefresh(){clearInterval(autoRefreshTimer);const mins=Math.max(1,Number(C.autoRefreshMinutes)||5);autoRefreshTimer=setInterval(()=>{if(accessToken&&Date.now()<tokenExpiresAt)fetchCalendarEvents(true)},mins*60000)}
-function assertSession(){if(!accessToken)throw new Error('Connect Google Calendar first.');if(Date.now()>=tokenExpiresAt){accessToken=null;throw new Error('Google authorization expired. Connect again.') }}
+function disconnectCalendar(status,message,needsConsent=false){
+  accessToken=null;
+  tokenExpiresAt=0;
+  needsCalendarConsent=needsConsent;
+  calendarAccessMessage=message;
+  clearTimeout(tokenExpiryTimer);
+  clearInterval(autoRefreshTimer);
+  $('connectGoogleBtn').textContent='Reconnect Google Calendar';
+  setStatus('warn',status);
+  const loaded=$('calendarArea').hidden?'':' Showing previously loaded events.';
+  showNotice(message+loaded);
+  if(!$('quoteOverlay').hidden){
+    clearQuotePngActions();
+    setQuoteExportDisabled(true);
+    setQuoteError(message);
+  }
+  updateCalendarConnectionControls();
+}
+function checkCalendarAccess(){
+  if(accessToken&&Date.now()>=tokenExpiresAt)disconnectCalendar('Google access expired',GOOGLE_ACCESS_EXPIRED);
+  return !!accessToken;
+}
+async function handleTokenResponse(response){
+  try{
+    if(response.error){
+      showGoogleAuthorizationError('Google authorization failed',response.error_description||response.error);
+      return;
+    }
+    const scopes=String(response.scope||'').split(/\s+/);
+    const calendarGranted=scopes.includes(CALENDAR_SCOPE)||google.accounts.oauth2.hasGrantedAllScopes?.(response,CALENDAR_SCOPE);
+    if(!calendarGranted){
+      disconnectCalendar('Calendar permission not granted','Reconnect and approve Google Calendar read-only access.',true);
+      return;
+    }
+    const token=response.access_token,lifetime=Number(response.expires_in??3600);
+    if(!token||!Number.isFinite(lifetime)||lifetime<=0)throw new Error('Google did not return a valid access token. Try connecting again.');
+    const expires=Date.now()+lifetime*1000;
+    const result=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:`Bearer ${token}`},cache:'no-store'});
+    if(!result.ok)throw new Error('Could not verify the Google account. Try connecting again.');
+    const info=await result.json();
+    const allowed=String(C.allowedGoogleAccount||'').toLowerCase();
+    if(!allowed||String(info.email||'').toLowerCase()!==allowed){
+      google.accounts.oauth2.revoke(token,()=>{});
+      showGoogleAuthorizationError('Wrong Google account',`Google Calendar access is restricted to ${C.allowedGoogleAccount}.`);
+      return;
+    }
+    accessToken=token;
+    tokenExpiresAt=expires;
+    needsCalendarConsent=false;
+    clearTimeout(tokenExpiryTimer);
+    tokenExpiryTimer=setTimeout(checkCalendarAccess,Math.max(0,expires-Date.now()));
+    updateCalendarConnectionControls();
+    clearInterval(autoRefreshTimer);
+    const minutes=Math.max(1,Number(C.autoRefreshMinutes)||5);
+    autoRefreshTimer=setInterval(()=>{if(!document.hidden)void fetchCalendarEvents(true)},minutes*60000);
+    await fetchCalendarEvents();
+    if(accessToken===token&&!$('quoteOverlay').hidden)await handleQuoteDateChange();
+  }catch(error){
+    showGoogleAuthorizationError('Google account verification failed',error.message);
+  }finally{
+    googleAuthorizationPending=false;
+    updateCalendarConnectionControls();
+  }
+}
+function assertCalendarToken(token){
+  if(!checkCalendarAccess()||token!==accessToken)throw new Error(calendarAccessMessage);
+}
 async function requestCalendarRange(start,endExclusive){
-  assertSession();let pageToken='',items=[];
+  const token=accessToken;
+  let pageToken='',items=[];
   do{
-    const params=new URLSearchParams({timeMin:start.toISOString(),timeMax:endExclusive.toISOString(),singleEvents:'true',orderBy:'startTime',showDeleted:'false',maxResults:'2500',timeZone:C.timezone||'Asia/Bangkok'});if(pageToken)params.set('pageToken',pageToken);
+    assertCalendarToken(token);
+    const params=new URLSearchParams({timeMin:start.toISOString(),timeMax:endExclusive.toISOString(),singleEvents:'true',orderBy:'startTime',showDeleted:'false',maxResults:'2500',timeZone:C.timezone||'Asia/Bangkok'});
+    if(pageToken)params.set('pageToken',pageToken);
     const url=`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(C.calendarId||'primary')}/events?${params}`;
-    const r=await fetch(url,{headers:{Authorization:`Bearer ${accessToken}`},cache:'no-store'});
-    if(r.status===401){accessToken=null;throw new Error('Google authorization expired. Connect again.')}
-    if(!r.ok){const body=await r.json().catch(()=>({}));const msg=body?.error?.message||`Calendar API error ${r.status}`;if(r.status===403&&/insufficient authentication scopes/i.test(msg)){accessToken=null;throw new Error('Calendar permission is missing from the Google token. Connect again and approve Calendar read-only access.')}throw new Error(msg)}
-    const json=await r.json();items.push(...(json.items||[]));pageToken=json.nextPageToken||'';
+    const result=await fetch(url,{headers:{Authorization:`Bearer ${token}`},cache:'no-store'});
+    assertCalendarToken(token);
+    if(result.status===401){
+      disconnectCalendar('Google access expired',GOOGLE_ACCESS_EXPIRED);
+      throw new Error(calendarAccessMessage);
+    }
+    const body=await result.json().catch(error=>{if(result.ok)throw error;return {}});
+    assertCalendarToken(token);
+    if(!result.ok){
+      const message=body?.error?.message||`Calendar API error ${result.status}`;
+      if(result.status===403&&(/insufficient authentication scopes/i.test(message)||body?.error?.details?.some(detail=>detail.reason==='ACCESS_TOKEN_SCOPE_INSUFFICIENT'))){
+        disconnectCalendar('Calendar permission not granted','Reconnect and approve Google Calendar read-only access.',true);
+        throw new Error(calendarAccessMessage);
+      }
+      throw new Error(message);
+    }
+    items.push(...(body.items||[]));
+    pageToken=body.nextPageToken||'';
   }while(pageToken);
-  return items.filter(e=>e.status!=='cancelled').map(normalizeEvent);
+  return items.filter(event=>event.status!=='cancelled').map(normalizeEvent);
 }
 function mergeRangeEvents(start,endExclusive,incoming){
   for(const [id,e] of eventStore){if(e.start>=start&&e.start<endExclusive)eventStore.delete(id)}
   for(const e of incoming)eventStore.set(e.id,e);events=[...eventStore.values()].sort((a,b)=>a.start-b.start||a.title.localeCompare(b.title));
 }
-async function fetchRangeAndMerge(start,endExclusive,{silent=false,renderMain=false}={}){
-  if(!silent)showNotice('Loading latest events from Google Calendar…');
-  const incoming=await requestCalendarRange(start,endExclusive);mergeRangeEvents(start,endExclusive,incoming);if(renderMain)render();return incoming;
-}
 async function fetchCalendarEvents(silent=false){
-  if(!accessToken)return false;if(Date.now()>=tokenExpiresAt){setStatus('warn','Google session expired');showNotice('Google authorization expired. Connect again to refresh the private calendar.','error');$('connectCard').hidden=false;$('calendarArea').hidden=true;return false}
-  if(!silent)$('refreshBtn').disabled=true;const {start,end}=monthBounds();
-  try{await fetchRangeAndMerge(start,end,{silent,renderMain:true});if(!C.googleOAuthClientId.startsWith('PASTE_'))$('configNotice').hidden=true;if(!silent)showNotice(`Live data refreshed ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}.`,'ok');setStatus('ok','Private calendar connected');return true}
-  catch(err){console.error(err);showNotice(err.message,'error');setStatus('bad','Calendar fetch failed');if(!accessToken){$('connectCard').hidden=false;$('calendarArea').hidden=true}return false}
-  finally{$('refreshBtn').disabled=!accessToken}
+  if(!checkCalendarAccess())return;
+  const request=++calendarRequest,token=accessToken,{start,end}=monthBounds();
+  $('refreshBtn').disabled=true;
+  if(!silent)showNotice('Loading latest events from Google Calendar…');
+  try{
+    const incoming=await requestCalendarRange(start,end);
+    if(request!==calendarRequest||token!==accessToken)return;
+    mergeRangeEvents(start,end,incoming);
+    render();
+    $('calendarArea').hidden=false;
+    showNotice(silent?'':`Live data refreshed ${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}.`,silent?'':'ok');
+    setStatus('ok','Private calendar connected');
+  }catch(error){
+    if(request!==calendarRequest||token!==accessToken)return;
+    showNotice(error.message,'error');
+    setStatus('bad','Calendar fetch failed');
+  }finally{
+    if(request===calendarRequest)$('refreshBtn').disabled=!accessToken;
+  }
 }
 function normalizeEvent(e){
   const title=(e.summary||'(Untitled event)').trim(),description=e.description||'';
@@ -394,6 +575,9 @@ function initControls(){
   $('levelOptions').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const checked=[...$('levelOptions').querySelectorAll('input:checked')].map(x=>x.value);if(!checked.length){cb.checked=true;return}selectedLevels=new Set(checked);updateLevelButton();render()});
   $('levelPickerBtn').onclick=e=>{e.stopPropagation();$('levelMenu').hidden=!$('levelMenu').hidden;$('levelPickerBtn').setAttribute('aria-expanded',String(!$('levelMenu').hidden))};$('levelAll').onclick=()=>{$('levelOptions').querySelectorAll('input').forEach(x=>x.checked=true);selectedLevels=new Set(LEVELS);updateLevelButton();render()};document.addEventListener('click',e=>{if(!$('levelPicker').contains(e.target))$('levelMenu').hidden=true});
   $('prevMonth').onclick=()=>changeMonth(-1);$('nextMonth').onclick=()=>changeMonth(1);$('refreshBtn').onclick=()=>fetchCalendarEvents();$('connectGoogleBtn').onclick=requestGoogleAccess;$('logoutBtn').onclick=logout;$('quoteBtn').onclick=openQuote;$('quoteClose').onclick=closeQuote;$('quoteOverlay').onclick=e=>{if(e.target===$('quoteOverlay'))closeQuote()};$('printBtn').onclick=()=>window.print();$('quoteCopyMessage').onclick=openMessageDialog;$('messageClose').onclick=closeMessageDialog;$('messageCancel').onclick=closeMessageDialog;$('messageOverlay').onclick=e=>{if(e.target===$('messageOverlay'))closeMessageDialog()};$('messageStudentName').oninput=updateMessagePreview;$('messageSenderGender').onchange=updateMessagePreview;$('messageIncludePricing').onchange=updateMessagePreview;$('messageCopy').onclick=copyParentMessage;
+  $('quoteReconnect').onclick=requestGoogleAccess;
+  window.addEventListener('pageshow',checkCalendarAccess);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCalendarAccess()});
   $('quoteSelectAllLevels').onclick=()=>setQuoteLevels(LEVELS);
   $('quoteClearLevels').onclick=()=>setQuoteLevels([]);
   $('quoteHidePrice').onclick=()=>{quoteHidePrice=!quoteHidePrice;renderQuote()};
@@ -992,7 +1176,8 @@ function renderQuote(){
 }
 
 $('loginForm').addEventListener('submit',handleLogin);initControls();updateLevelButton();
-if(sessionStorage.getItem('infiniaCalendarWebsiteLogin')==='1'||sessionStorage.getItem('term2WebsiteLogin')==='1'){sessionStorage.removeItem('term2WebsiteLogin');sessionStorage.setItem('infiniaCalendarWebsiteLogin','1');showApp()}else{$('loginEmail').value=C.websiteLoginEmail||''}
+$('loginEmail').value=C.websiteLoginEmail||'';
+restoreWebsiteLogin().then(signedIn=>{if(signedIn)showApp()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

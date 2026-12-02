@@ -1,4 +1,4 @@
-const CACHE='infinia-calendar-v17';
+const CACHE='infinia-calendar-v18';
 const STATIC=['./','./index.html','./config.js','./png.js','./manifest.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
