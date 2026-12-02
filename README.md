@@ -152,7 +152,9 @@ The website login is a lightweight client-side gate. The private data boundary r
 
 ## Quotation PNG export
 
-The quotation preview keeps pathway labels and has **−** and **+** controls that resize only the preview calendar. **Copy PNG** and **Download PNG** export the selected range as one PNG at 4× scale. Each week includes Monday through Sunday, with empty days intact and lesson labels such as `Math by Kru Tuang`. The export draws the image in strips to stay below mobile canvas limits. If copying is unavailable or the image is too large for the mobile clipboard, the full-resolution PNG is offered as a download.
+The quotation preview keeps pathway labels and has **−** and **+** controls that resize only the preview calendar. **Days of the week** under the dates controls which lessons are included in the preview, pricing, PNG, and parent message. All seven days are selected when the calculator opens.
+
+The export produces a single PNG at 4× scale. Each week includes Monday through Sunday, with empty days intact and lesson labels such as `Math by Kru Tuang`. On iPad or iPhone, use **Save to Photos** and choose **Save Image** in the share sheet. Tap **Open Share Sheet** if the PNG takes a moment to prepare. If clipboard copy is unavailable, the calculator offers the same Photos option on iPad and iPhone or downloads the full-resolution PNG elsewhere.
 
 Use **Student from Google Calendar** to search names from the events' `Students:` sections in the selected date range. Choosing a student includes the lessons that list them and fills the editable PNG title name field. Add pathways to compare schedules and see overlaps side by side. A lesson that matches both filters appears and counts once.
 

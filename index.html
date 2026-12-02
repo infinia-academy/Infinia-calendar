@@ -33,6 +33,9 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
 .discount-card{border:1px solid #c7d1ff;background:#f5f7ff;border-radius:12px;padding:11px 14px}.discount-card strong{display:block;color:#293a9b;font-size:18px}.discount-card span{font-size:11px;color:#667085}
 .quote-error{display:none;border:1px solid #fecdca;background:#fef3f2;color:#912018;border-radius:10px;padding:9px 11px;font-size:12px;margin-top:12px}.quote-error.show{display:block}
 .quote-preview{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.quote-preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}.quote-preview-head h3{margin:0;font-size:17px}.quote-preview-head p{margin:2px 0 0;color:var(--muted);font-size:11px}.quote-preview-count{background:#f2f4f7;color:#475467;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800}
+.quote-weekday-field{min-width:0;margin:0;border:0;padding:0}
+.quote-weekday-field legend{margin-bottom:6px;padding:0;font-size:12px;font-weight:800;color:#475467}
+.quote-weekday-field .pathway-chip:has(input:not(:checked)){border-color:#d0d5dd;background:#fff;color:#475467}
 .quote-student-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .quote-student-picker select{min-width:0;width:100%;padding:11px 12px}
 .quote-preview-controls,.quote-zoom{display:flex;align-items:center;gap:6px}
@@ -158,6 +161,10 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
         <div class="quote-field full"><label for="quoteStudentNames">Student name(s) for rendered calendar title</label><input id="quoteStudentNames" type="text" autocomplete="off" placeholder="เช่น พีค หรือ พีค, พริม"></div>
         <div class="quote-field"><label for="quoteStart">Start date</label><input id="quoteStart" type="date"></div>
         <div class="quote-field"><label for="quoteEnd">Finish date</label><input id="quoteEnd" type="date"></div>
+        <fieldset class="quote-field full quote-weekday-field">
+          <legend>Days of the week</legend>
+          <div id="quoteWeekdayPicks" class="pathway-picks"></div>
+        </fieldset>
         <div class="quote-field"><label for="quoteManualDiscount">Manual discount (%)</label><input id="quoteManualDiscount" type="number" min="0" max="100" step="1" placeholder="Leave blank for automatic"></div>
         <div class="quote-field full">
           <div class="discount-card"><strong id="quoteDiscountHeadline">0% automatic discount</strong><span id="quoteDiscountHelp">10% for subtotal ≥ ฿5,000 · 15% for subtotal ≥ ฿10,000.</span></div>
@@ -169,7 +176,7 @@ header{background:#101828;color:white;padding:18px 16px 14px;position:sticky;top
         <button id="quoteDownloadPng" class="quote-export-btn" type="button">Download PNG</button>
         <button id="quoteCopyMessage" class="quote-export-btn" type="button">Copy Message</button>
         <span id="quoteExportStatus" class="quote-export-status" role="status"></span>
-        <a id="quotePngSaveLink" class="quote-export-btn" hidden>Save PNG</a>
+        <a id="quotePngSaveLink" class="quote-export-btn" rel="noopener" hidden>Save PNG</a>
       </div>
 
       <div class="quote-preview">
@@ -371,14 +378,21 @@ function initControls(){
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});$('teacherSelect').onchange=render;
   $('levelOptions').querySelectorAll('input').forEach(cb=>cb.onchange=()=>{const checked=[...$('levelOptions').querySelectorAll('input:checked')].map(x=>x.value);if(!checked.length){cb.checked=true;return}selectedLevels=new Set(checked);updateLevelButton();render()});
   $('levelPickerBtn').onclick=e=>{e.stopPropagation();$('levelMenu').hidden=!$('levelMenu').hidden;$('levelPickerBtn').setAttribute('aria-expanded',String(!$('levelMenu').hidden))};$('levelAll').onclick=()=>{$('levelOptions').querySelectorAll('input').forEach(x=>x.checked=true);selectedLevels=new Set(LEVELS);updateLevelButton();render()};document.addEventListener('click',e=>{if(!$('levelPicker').contains(e.target))$('levelMenu').hidden=true});
-  $('prevMonth').onclick=()=>changeMonth(-1);$('nextMonth').onclick=()=>changeMonth(1);$('refreshBtn').onclick=()=>fetchCalendarEvents();$('connectGoogleBtn').onclick=requestGoogleAccess;$('logoutBtn').onclick=logout;$('quoteBtn').onclick=openQuote;$('quoteClose').onclick=closeQuote;$('quoteOverlay').onclick=e=>{if(e.target===$('quoteOverlay'))closeQuote()};$('printBtn').onclick=()=>window.print();$('quoteCopyPng').onclick=()=>exportQuotePng(true);$('quoteDownloadPng').onclick=()=>exportQuotePng(false);$('quoteCopyMessage').onclick=openMessageDialog;$('messageClose').onclick=closeMessageDialog;$('messageCancel').onclick=closeMessageDialog;$('messageOverlay').onclick=e=>{if(e.target===$('messageOverlay'))closeMessageDialog()};$('messageStudentName').oninput=updateMessagePreview;$('messageSenderGender').onchange=updateMessagePreview;$('messageIncludePricing').onchange=updateMessagePreview;$('messageCopy').onclick=copyParentMessage;
+  $('prevMonth').onclick=()=>changeMonth(-1);$('nextMonth').onclick=()=>changeMonth(1);$('refreshBtn').onclick=()=>fetchCalendarEvents();$('connectGoogleBtn').onclick=requestGoogleAccess;$('logoutBtn').onclick=logout;$('quoteBtn').onclick=openQuote;$('quoteClose').onclick=closeQuote;$('quoteOverlay').onclick=e=>{if(e.target===$('quoteOverlay'))closeQuote()};$('printBtn').onclick=()=>window.print();$('quoteCopyMessage').onclick=openMessageDialog;$('messageClose').onclick=closeMessageDialog;$('messageCancel').onclick=closeMessageDialog;$('messageOverlay').onclick=e=>{if(e.target===$('messageOverlay'))closeMessageDialog()};$('messageStudentName').oninput=updateMessagePreview;$('messageSenderGender').onchange=updateMessagePreview;$('messageIncludePricing').onchange=updateMessagePreview;$('messageCopy').onclick=copyParentMessage;
   $('quoteSelectAllLevels').onclick=()=>setQuoteLevels(LEVELS);
   $('quoteClearLevels').onclick=()=>setQuoteLevels([]);
   $('quoteHidePrice').onclick=()=>{quoteHidePrice=!quoteHidePrice;renderQuote()};
   $('quoteStart').onchange=$('quoteEnd').onchange=handleQuoteDateChange;
+  const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  $('quoteWeekdayPicks').innerHTML=weekdays.map(day=>`<label class="pathway-chip"><input type="checkbox" value="${day}" checked><span>${day}</span></label>`).join('');
+  $('quoteWeekdayPicks').onchange=()=>{syncQuoteSelection();renderQuote()};
   $('quoteManualDiscount').oninput=renderQuote;
   $('quoteStudentSearch').oninput=renderQuoteStudentOptions;
   $('quoteStudent').onchange=handleQuoteStudentChange;
+  $('quoteStudentNames').oninput=clearQuotePngActions;
+  $('quoteCopyPng').onclick=()=>exportQuotePng(true);
+  $('quoteDownloadPng').onclick=()=>quotePhotoShare?quotePhotoShare():exportQuotePng(false);
+  if(isAppleMobile())$('quoteDownloadPng').textContent='Save to Photos';
   $('quoteZoomOut').onclick=()=>changeQuoteZoom(-.15);
   $('quoteZoomIn').onclick=()=>changeQuoteZoom(.15);
   new ResizeObserver(applyQuoteZoom).observe($('quoteCalendars'));
@@ -469,7 +483,11 @@ function changeQuoteZoom(delta){
 }
 function currentMonthDateStrings(){const {y,m}=monthParts();return {start:`${y}-${String(m).padStart(2,'0')}-01`,end:`${y}-${String(m).padStart(2,'0')}-${String(new Date(y,m,0).getDate()).padStart(2,'0')}`}}
 function quoteRange(){const s=$('quoteStart').value,e=$('quoteEnd').value;if(!s||!e)return null;const start=parseLocalDate(s),end=parseLocalDate(e);if(start>end)return null;return {start,end,endExclusive:addDays(end,1)}}
-function quoteEligibleEvents(){const base=quoteBaseEligibleEvents();return base.filter(e=>quoteSubjects.has(quoteEventLabel(e)))}
+const quoteWeekdayFormat=new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:C.timezone||'Asia/Bangkok'});
+function quoteEligibleEvents(){
+  const days=new Set([...$('quoteWeekdayPicks').querySelectorAll('input:checked')].map(input=>input.value));
+  return quoteBaseEligibleEvents().filter(event=>days.has(quoteWeekdayFormat.format(event.start))&&quoteSubjects.has(quoteEventLabel(event)));
+}
 function syncQuoteSelection(){syncQuoteSubjects();const eligible=quoteEligibleEvents(),ids=new Set(eligible.map(e=>e.id));for(const id of [...quoteSelection])if(!ids.has(id))quoteSelection.delete(id);for(const e of eligible)if(!quoteDeselected.has(e.id))quoteSelection.add(e.id)}
 function renderQuoteLevelPicks(){
   $('quoteLevelPicks').innerHTML=LEVELS.map(l=>`<label class="pathway-chip${quoteLevels.has(l)?'':' off'}"><input type="checkbox" value="${l}" ${quoteLevels.has(l)?'checked':''}><span>${l}</span></label>`).join('');
@@ -484,6 +502,7 @@ function openQuote(){
   const dates=currentMonthDateStrings();
   $('quoteStart').value=dates.start;
   $('quoteEnd').value=dates.end;
+  $('quoteWeekdayPicks').querySelectorAll('input').forEach(input=>{input.checked=true});
   $('quoteStudentNames').value=$('quoteStudentSearch').value=$('quoteManualDiscount').value='';
   quoteStudent='';
   quoteStudentOptions.clear();
@@ -500,14 +519,13 @@ function openQuote(){
   $('quoteCalendars').scrollLeft=0;
   applyQuoteZoom();
   setQuoteExportStatus('');
-  clearQuotePngDownload();
   handleQuoteDateChange();
 }
 let quoteRangeRequest=0;
 function closeQuote(){
   ++quoteRangeRequest;
   $('quoteOverlay').hidden=true;
-  clearQuotePngDownload();
+  clearQuotePngActions();
 }
 function setQuoteError(msg=''){const el=$('quoteError');el.textContent=msg;el.classList.toggle('show',!!msg)}
 function setQuoteExportDisabled(disabled){
@@ -521,7 +539,7 @@ function refreshQuote(){
 async function handleQuoteDateChange(){
   const request=++quoteRangeRequest,range=quoteRange();
   setQuoteExportDisabled(true);
-  if(!range){setQuoteError('Finish date must be on or after the start date.');return}
+  if(!range){clearQuotePngActions();setQuoteError('Finish date must be on or after the start date.');return}
   setQuoteError('');
   refreshQuote();
   $('quoteDiscountHeadline').textContent='Loading calendar range…';
@@ -770,50 +788,96 @@ function drawQuotePngStrip(ctx,layout,pixelTop,pixelRows){
 }
 function setQuoteExportStatus(text){const el=$('quoteExportStatus');if(el)el.textContent=text}
 function quotePngFilename(){const r=quoteRange(),s=r?isoDateLocal(r.start):'start',e=r?isoDateLocal(r.end):'end';return `Infinia_calendar_quote_${s}_to_${e}.png`}
-function clearQuotePngDownload(){
+function isAppleMobile(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+}
+let quotePngRevision=0,quotePhotoShare=null,quotePngInProgress=false;
+function clearQuotePngActions(){
+  ++quotePngRevision;
   const link=$('quotePngSaveLink');
+  if(!link.hidden||quotePhotoShare)setQuoteExportStatus('');
+  if(quotePhotoShare)$('quoteDownloadPng').textContent='Save to Photos';
+  quotePhotoShare=null;
   if(link.hasAttribute('href'))URL.revokeObjectURL(link.href);
   link.removeAttribute('href');
+  link.removeAttribute('download');
+  link.removeAttribute('target');
   link.hidden=true;
 }
-function saveQuotePng(blob,filename){
+function quotePngLink(blob,label){
   const link=$('quotePngSaveLink');
   link.href=URL.createObjectURL(blob);
-  link.download=filename;
+  link.textContent=label;
   link.hidden=false;
-  link.click();
+  return link;
 }
-function exceedsMobileClipboardBudget(width,height){
-  // WebKit decodes a clipboard PNG into a full-size bitmap before writing it.
-  const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  return appleMobile&&width*height>8192*8192;
+function offerQuotePhotoPreview(blob){
+  clearQuotePngActions();
+  quotePngLink(blob,'Open PNG').target='_blank';
+  setQuoteExportStatus('Open the PNG, then touch and hold the image and choose Save to Photos.');
 }
-let quotePngInProgress=false;
+function prepareQuotePhotoShare(blob,filename){
+  const data={files:[new File([blob],filename,{type:'image/png'})]};
+  if(typeof navigator.share!=='function'||navigator.canShare?.(data)===false){
+    offerQuotePhotoPreview(blob);
+    return;
+  }
+
+  const revision=quotePngRevision;
+  // A large export can outlast the tap that started it. Keep the file ready for a fresh tap.
+  const prompt='Tap Open Share Sheet, then choose Save Image.';
+  quotePhotoShare=async (automatic=false)=>{
+    try{
+      setQuoteExportStatus('Choose Save Image in the share sheet.');
+      await navigator.share(data);
+    }catch(err){
+      if(revision!==quotePngRevision||err.name==='AbortError')return;
+      if(automatic&&err.name==='NotAllowedError'){
+        setQuoteExportStatus(prompt);
+        return;
+      }
+      offerQuotePhotoPreview(blob);
+    }
+  };
+  $('quoteDownloadPng').textContent='Open Share Sheet';
+  setQuoteExportStatus(prompt);
+  if(navigator.userActivation?.isActive)void quotePhotoShare(true);
+}
 async function exportQuotePng(copy){
   if(quotePngInProgress)return;
   quotePngInProgress=true;
-  clearQuotePngDownload();
+  clearQuotePngActions();
+  const revision=quotePngRevision;
   setQuoteExportStatus('Rendering PNG…');
   try{
     const layout=quotePngLayout(),filename=quotePngFilename(),{scale}=QUOTE_PNG;
     const width=layout.width*scale,height=layout.height*scale;
     const png=encodeCanvasPng(width,height,(ctx,top,rows)=>drawQuotePngStrip(ctx,layout,top,rows));
-    let message='PNG download started';
-    if(copy){
-      if(exceedsMobileClipboardBudget(width,height)){
-        message='Large image. Downloading the full-resolution PNG.';
-      }else{
-        try{
-          await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
-          setQuoteExportStatus('PNG copied to clipboard ✓');
-          showToast('Copied PNG to clipboard ✓');
-          return;
-        }catch{
-          message='Could not copy the image. Downloading the full-resolution PNG.';
-        }
+    const photos=isAppleMobile();
+    // WebKit decodes a clipboard PNG into a full-size bitmap before writing it.
+    if(copy&&(!photos||width*height<=8192*8192)){
+      try{
+        await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+        setQuoteExportStatus('PNG copied to clipboard ✓');
+        showToast('Copied PNG to clipboard ✓');
+        return;
+      }catch{
+        // Offer a save option using the same rendered PNG.
       }
     }
-    saveQuotePng(await png,filename);
+    const blob=await png;
+    if(revision!==quotePngRevision){
+      if(!$('quoteOverlay').hidden)setQuoteExportStatus('Quotation changed. Export again to save the updated image.');
+      return;
+    }
+    if(photos){
+      prepareQuotePhotoShare(blob,filename);
+      return;
+    }
+    const link=quotePngLink(blob,'Save PNG');
+    link.download=filename;
+    link.click();
+    const message=copy?'Could not copy the image. Downloading the full-resolution PNG.':'PNG download started';
     setQuoteExportStatus(message);
     showToast(message);
   }catch(err){
@@ -885,6 +949,7 @@ async function copyParentMessage(){
 }
 
 function renderQuote(){
+  clearQuotePngActions();
   const r=quoteRange();if(!r){setQuoteError('Finish date must be on or after the start date.');return}const eligible=quoteEligibleEvents(),selected=eligible.filter(e=>quoteSelection.has(e.id)),m=computeQuoteMetrics(selected),{hours,subtotal,rateUsed,discount,total,unpriced,manualRate,autoRate}=m;
   renderQuoteSubjectPicks();
   $('quoteHidePrice').classList.toggle('active',quoteHidePrice);$('quoteHidePrice').setAttribute('aria-pressed',String(quoteHidePrice));$('quoteHidePrice').textContent=quoteHidePrice?'Hide Price ✓':'Hide Price';
