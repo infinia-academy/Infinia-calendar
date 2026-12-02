@@ -331,9 +331,19 @@ async function fetchCalendarEvents(silent=false){
   finally{$('refreshBtn').disabled=!accessToken}
 }
 function normalizeEvent(e){
-  const title=(e.summary||'(Untitled event)').trim(),description=e.description||'';const teacher=detectTeacher(e,title+' '+description),rawLevel=detectRawLevel(title),level=detectFilterLevel(title),special=detectSpecialRate(title);const allDay=!!e.start?.date;
-  const start=allDay?new Date(e.start.date+'T00:00:00+07:00'):new Date(e.start?.dateTime),end=allDay?new Date(e.end.date+'T00:00:00+07:00'):new Date(e.end?.dateTime);const hours=allDay?0:Math.max(0,(end-start)/3600000);const rate=special?.rate??normalRate(rawLevel);const price=rate==null?null:hours*rate;
-  return {id:e.id,title,description,students:calendarStudentNames(description),teacher,rawLevel,level,start,end,allDay,hours,rate,price,specialRate:special?.prefix||null,htmlLink:e.htmlLink||''};
+  const title=(e.summary||'(Untitled event)').trim(),description=e.description||'';
+  const teacher=detectTeacher(e,title+' '+description),rawLevel=detectRawLevel(title),level=detectFilterLevel(title);
+  const free=isTestEvent(title),special=free?null:detectSpecialRate(title),allDay=!!e.start?.date;
+  const start=allDay?parseLocalDate(e.start.date):new Date(e.start?.dateTime);
+  const end=allDay?parseLocalDate(e.end.date):new Date(e.end?.dateTime);
+  const hours=allDay?0:Math.max(0,(end-start)/3600000);
+  const rate=free?0:special?.rate??normalRate(rawLevel);
+  const price=free?0:rate==null?null:hours*rate;
+  return {id:e.id,title,description,students:calendarStudentNames(description),teacher,rawLevel,level,start,end,allDay,hours,rate,price,free,specialRate:special?.prefix||null,htmlLink:e.htmlLink||''};
+}
+function isTestEvent(title){
+  return /\b(?:(?:(?:pre|post|progress|mock)[\s-]*)?tests?|testing|mocks?|exams?|examinations?|quiz(?:zes)?|assessments?)\b/i.test(title)
+    || /ทดสอบ|(?:^|[^\u0e00-\u0e7f])(?:การ|ข้อ)?สอบ/u.test(title);
 }
 function studentKey(name){return name.normalize('NFC').toLocaleLowerCase()}
 function calendarStudentNames(description){
@@ -374,7 +384,7 @@ function renderCalendar(){
   for(let d=1;d<=days;d++){
     const key=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,dayEvents=ev.filter(e=>eventDateKey(e)===key).sort((a,b)=>a.start-b.start||a.title.localeCompare(b.title)),isToday=isoDateLocal(new Date())===key;
     html+=`<div class="day${isToday?' today':''}"><div class="dayhead"><span class="date">${d} ${new Intl.DateTimeFormat('en-US',{weekday:'short'}).format(new Date(y,m-1,d))}</span><span class="count">${dayEvents.length} event${dayEvents.length===1?'':'s'}</span></div>`;
-    if(!dayEvents.length)html+='<div class="empty">No lessons</div>';else for(const e of dayEvents){const rate=e.rate==null?'No rate':`${e.specialRate?'Special · ':''}฿${e.rate}/hr`;html+=`<div class="event ${e.teacher}" title="${esc(e.title)}"><strong>${esc(e.title)}</strong><small>${eventTime(e)} · ${esc(TEACHER_NAMES[e.teacher])}</small><div class="event-meta"><small>${esc(e.level)}${e.rawLevel&&e.rawLevel!==e.level?` · ${esc(e.rawLevel)}`:''}</small><span class="rate-badge">${rate}</span></div></div>`}
+    if(!dayEvents.length)html+='<div class="empty">No lessons</div>';else for(const e of dayEvents){const rate=e.free?'Free':e.rate==null?'No rate':`${e.specialRate?'Special · ':''}฿${e.rate}/hr`;html+=`<div class="event ${e.teacher}" title="${esc(e.title)}"><strong>${esc(e.title)}</strong><small>${eventTime(e)} · ${esc(TEACHER_NAMES[e.teacher])}</small><div class="event-meta"><small>${esc(e.level)}${e.rawLevel&&e.rawLevel!==e.level?` · ${esc(e.rawLevel)}`:''}</small><span class="rate-badge">${rate}</span></div></div>`}
     html+='</div>';
   }$('calendar').innerHTML=html;
 }
@@ -468,7 +478,18 @@ function handleQuoteStudentChange(){
 }
 function syncQuoteSubjects(){const available=[...new Set(quoteBaseEligibleEvents().map(quoteEventLabel))].sort((a,b)=>a.localeCompare(b));const availSet=new Set(available);for(const s of [...quoteSubjects])if(!availSet.has(s))quoteSubjects.delete(s);for(const s of [...quoteSubjectDeselected])if(!availSet.has(s))quoteSubjectDeselected.delete(s);for(const s of available)if(!quoteSubjectDeselected.has(s))quoteSubjects.add(s)}
 function quoteManualRate(){const raw=$('quoteManualDiscount')?.value?.trim?.()??'';if(raw==='')return null;const n=Math.max(0,Math.min(100,parseInt(raw,10)||0));return n/100}
-function computeQuoteMetrics(selected){const priced=selected.filter(e=>e.price!=null),hours=selected.reduce((s,e)=>s+e.hours,0),subtotal=priced.reduce((s,e)=>s+e.price,0),autoRate=discountRate(subtotal),manualRate=quoteManualRate(),rateUsed=manualRate==null?autoRate:manualRate,discount=subtotal*rateUsed,total=subtotal-discount,unpriced=selected.length-priced.length;return {selected,priced,hours,subtotal,autoRate,manualRate,rateUsed,discount,total,unpriced}}
+function computeQuoteMetrics(selected){
+  const priced=selected.filter(event=>!event.free&&event.price!=null);
+  const free=selected.filter(event=>event.free).length;
+  const hours=selected.reduce((sum,event)=>sum+event.hours,0);
+  const subtotal=priced.reduce((sum,event)=>sum+event.price,0);
+  const autoRate=discountRate(subtotal),manualRate=quoteManualRate(),rateUsed=manualRate??autoRate;
+  const discount=subtotal*rateUsed,total=subtotal-discount,unpriced=selected.length-priced.length-free;
+  return {selected,priced,hours,subtotal,autoRate,manualRate,rateUsed,discount,total,unpriced,free};
+}
+function quoteLessonCounts({priced,free}){
+  return `${priced.length} priced lesson${priced.length===1?'':'s'}${free?` · ${free} free test${free===1?'':'s'}`:''}`;
+}
 const QUOTE_ZOOM_MIN=.25,QUOTE_ZOOM_MAX=1.9;
 function currentQuoteZoom(){
   const calendar=$('quoteCalendars'),grid=$('quoteCalendarGrid');
@@ -615,9 +636,9 @@ function renderQuoteMonth({title,weeks}){
     if(!day)return '<div class="mini-day out-range"></div>';
     const slots=day.groups.map(group=>{
       const lessons=group.map(event=>{
-        const selected=quoteSelection.has(event.id),rate=event.rate==null?'unpriced':`฿${event.rate}/hr`;
+        const selected=quoteSelection.has(event.id),rate=event.free?'Free':event.rate==null?'unpriced':`฿${event.rate}/hr`;
         const label=quoteEventLabel(event),time=quoteTime(event);
-        return `<button type="button" class="mini-lesson q-${event.teacher}${selected?'':' off'}" aria-pressed="${selected}" data-quote-event="${esc(event.id)}" title="${esc(label)} | ${esc(time)} · ${rate}"><span>${esc(label)}</span><span class="lesson-time">${esc(time)}</span></button>`;
+        return `<button type="button" class="mini-lesson q-${event.teacher}${selected?'':' off'}" aria-pressed="${selected}" data-quote-event="${esc(event.id)}" title="${esc(label)} | ${esc(time)} · ${rate}"><span>${esc(label)}</span><span class="lesson-time">${esc(time)}${event.free?' · Free':''}</span></button>`;
       }).join('');
       return `<div class="mini-slot${group.length>1?' multi':''}">${lessons}</div>`;
     }).join('');
@@ -757,7 +778,7 @@ function drawQuotePngSummary(ctx,layout){
     ctx.fillText('Schedule-only export generated from the current live quotation selection.',55,height-24);
     return;
   }
-  const {selected,priced,hours,subtotal,rateUsed,discount,total,unpriced,manualRate}=metrics;
+  const {selected,hours,subtotal,rateUsed,discount,total,unpriced,manualRate}=metrics;
   const pct=Math.round(rateUsed*100),contentW=width-110;
   const sy=summaryY+4,cardGap=12,cardW=(contentW-cardGap*2)/3;
   const stats=[['Selected periods',String(selected.length)],['Total hours',hours.toFixed(1)],['Standard subtotal',money(subtotal)]];
@@ -775,7 +796,7 @@ function drawQuotePngSummary(ctx,layout){
   ctx.font='650 16px Inter, Arial, sans-serif';ctx.fillStyle='#667085';
   const detail=pct?`${money(subtotal)} − ${money(discount)} = ${money(total)}`:`Subtotal ${money(subtotal)} · discount starts at ฿5,000`;
   ctx.fillText(detail,520,py+57);
-  ctx.fillText(`${priced.length} priced lesson${priced.length===1?'':'s'}${unpriced?` · ${unpriced} unpriced/all-day excluded`:''}`,520,py+84);
+  ctx.fillText(`${quoteLessonCounts(metrics)}${unpriced?` · ${unpriced} unpriced/all-day excluded`:''}`,520,py+84);
   ctx.fillStyle='#98a2b3';ctx.font='550 14px Inter, Arial, sans-serif';
   ctx.fillText('Special title-prefix rates override school-level rates. Generated from the current live quotation selection.',55,height-34);
 }
@@ -925,12 +946,13 @@ function parentMessageText(){
   const groups=new Map();for(const e of selected){const k=eventDateKey(e);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
   const lines=[];
   lines.push(`ขออนุญาตแจ้งตารางเรียน ของน้อง ${student}`,'',`ในห้วง ${thaiShortDate(range.start)} ถึง ${thaiShortDate(range.end)} ${softParticle} 😊`,'');
-  for(const [key,items] of groups){const date=parseLocalDate(key);lines.push(`🗓️ ${thaiShortDate(date,true)}`,'');for(const e of items)lines.push(`- ${messageSubjectLabel(e)} ${messageEventTime(e)}`);lines.push('')}
+  for(const [key,items] of groups){const date=parseLocalDate(key);lines.push(`🗓️ ${thaiShortDate(date,true)}`,'');for(const e of items)lines.push(`- ${messageSubjectLabel(e)} ${messageEventTime(e)}${e.free?' (ฟรี)':''}`);lines.push('')}
   if(includePricing){
     const {hours,subtotal,rateUsed,total}=computeQuoteMetrics(selected),hoursText=Number.isInteger(hours)?String(hours):hours.toFixed(1);
     lines.push(`รวมเรียน ${selected.length} คาบ หรือคิดเป็น ${hoursText} ชม.`,'' ,`ยอดชำระ ${thaiBaht(subtotal)} บาท`);
     if(rateUsed>0)lines.push(`ยอดชำระจริงหลังหักส่วนลด ${Math.round(rateUsed*100)}% ${thaiBaht(total)} บาท`);
-    lines.push('','รบกวนชำระมาที่บัญชี','','ธนาคารกสิกร','237-1-20029-3','บจก. อนันตปัญญา','','',`ขอบคุณ${particle} 🙏`);
+    if(total>0)lines.push('','รบกวนชำระมาที่บัญชี','','ธนาคารกสิกร','237-1-20029-3','บจก. อนันตปัญญา');
+    lines.push('','',`ขอบคุณ${particle} 🙏`);
   }else{
     lines.push(`ผู้ปกครองสามารถ พิจารณาเลือกลงเรียนตามสะดวกได้เลย${softParticle} 🙏`,'',`หากต้องการเพิ่ม/ตัดคาบไหน แจ้งได้เลย${particle}`,'',`สถาบันจะทำการคำนวนค่าเรียนให้ใหม่${particle}ผม`);
     if(female)lines[lines.length-1]=`สถาบันจะทำการคำนวนค่าเรียนให้ใหม่${particle}`;
@@ -961,7 +983,8 @@ function renderQuote(){
   const grid=$('quoteCalendarGrid');
   grid.innerHTML=quoteCalendarMonths(r,eligible).map(renderQuoteMonth).join('');
   grid.querySelectorAll('[data-quote-event]').forEach(btn=>btn.onclick=()=>toggleQuoteEvent(btn.dataset.quoteEvent));
-  $('quotePreviewCount').textContent=`${selected.length} selected`;$('quotePeriods').textContent=selected.length;$('quoteHours').textContent=hours.toFixed(1);$('quoteGross').textContent=money(subtotal);$('quoteStandardPrice').textContent=money(subtotal);$('quoteStandardBreakdown').textContent=m.priced.length?`${m.priced.length} priced lesson${m.priced.length===1?'':'s'} · ${hours.toFixed(1)} total hours${unpriced?` · ${unpriced} unpriced excluded`:''}`:'No selected priced lessons.';
+  $('quotePreviewCount').textContent=`${selected.length} selected`;$('quotePeriods').textContent=selected.length;$('quoteHours').textContent=hours.toFixed(1);$('quoteGross').textContent=money(subtotal);$('quoteStandardPrice').textContent=money(subtotal);
+  $('quoteStandardBreakdown').textContent=m.priced.length||m.free?`${quoteLessonCounts(m)} · ${hours.toFixed(1)} total hours${unpriced?` · ${unpriced} unpriced excluded`:''}`:'No selected priced lessons.';
   if(manualRate!=null){$('quoteDiscountHeadline').textContent=`${Math.round(manualRate*100)}% manual discount`;$('quoteDiscountHelp').textContent=`Manual discount overrides the automatic ${Math.round(autoRate*100)}% rate.`;$('quoteFinalTitle').textContent=`Quotation total after ${Math.round(manualRate*100)}% manual discount`;$('quoteFinalBreakdown').textContent=`${money(subtotal)} − ${money(discount)} manual discount = ${money(total)}`;$('quoteFinalPromo').textContent=`${Math.round(manualRate*100)}% manual discount`;}
   else{$('quoteDiscountHeadline').textContent=`${Math.round(autoRate*100)}% automatic discount`;$('quoteDiscountHelp').textContent='10% for subtotal ≥ ฿5,000 · 15% for subtotal ≥ ฿10,000.';$('quoteFinalTitle').textContent=autoRate?`Quotation total after ${Math.round(autoRate*100)}% discount`:'Quotation total';$('quoteFinalBreakdown').textContent=autoRate?`${money(subtotal)} − ${money(discount)} automatic discount = ${money(total)}`:`Subtotal ${money(subtotal)}. Discount begins at ฿5,000.`;$('quoteFinalPromo').textContent=`${Math.round(autoRate*100)}% discount`;}
   $('quoteFinalPrice').textContent=money(total);

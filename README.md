@@ -49,6 +49,8 @@ Special event-title prefixes override the school-level rate:
 - `P4 B`: 200/hour
 - `AFAPS`: 200/hour
 
+Test events are free even if their titles include a level or a special rate prefix. This includes progress tests, pre-tests, mock tests, exams, quizzes, and assessments. They stay on the schedule and contribute ฿0 toward the subtotal and discount thresholds.
+
 Automatic discounts:
 
 - subtotal >= 5,000 THB → 10%
