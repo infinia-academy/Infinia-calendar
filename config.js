@@ -14,6 +14,5 @@ window.INFINIA_CALENDAR_CONFIG = Object.freeze({
   websiteLoginPasswordSha256: '1ed0fb62f51c1a3c26134d6b93d4881d00bf43a7505d0e467879ae0826815f72',
 
   timezone: 'Asia/Bangkok',
-  defaultMonth: '2026-11',
   autoRefreshMinutes: 5
 });

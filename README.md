@@ -11,6 +11,7 @@ Target GitHub Pages site:
 - Reads the timetable from a **private Google Calendar before rendering**.
 - Uses Google Identity Services with `calendar.readonly` and restricts access to the configured Google account.
 - Keeps the internal website login separate from Google authorization.
+- On a fresh load, opens the current month on Bangkok dates 1–20 and the next month from the 21st onward.
 - Uses the October calendar visual language for the main calendar and the **Course Price / quotation** experience.
 - Quotation opens with all pathways/levels and all eligible lesson slots selected.
 - Quotation has editable **Start date** and **Finish date** fields.

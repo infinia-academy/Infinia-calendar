@@ -245,7 +245,8 @@ const TEACHER_NAMES = {Tuang:'Kru Tuang',Boom:'Kru Boom',Lek:'Kru Lek',Mint:'Kru
 const SPECIAL_RATES = [
   {prefix:'Kicker',rate:500},{prefix:'Fast',rate:500},{prefix:'Inkjet',rate:400},{prefix:'Peak',rate:500},{prefix:'P4 B',rate:200},{prefix:'AFAPS',rate:200}
 ];
-let tokenClient=null,accessToken=null,tokenExpiresAt=0,events=[],eventStore=new Map(),view='overview',currentMonth=C.defaultMonth||new Date().toISOString().slice(0,7),selectedLevels=new Set(LEVELS),autoRefreshTimer=null;
+const calendarDateFormat=new Intl.DateTimeFormat('en-CA',{timeZone:C.timezone||'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
+let tokenClient=null,accessToken=null,tokenExpiresAt=0,events=[],eventStore=new Map(),view='overview',currentMonth=startingCalendarMonth(),selectedLevels=new Set(LEVELS),autoRefreshTimer=null;
 let quoteStudent='',quoteStudentOptions=new Map(),quotePathwaysCustomized=false,quoteZoom=null;
 let quoteLevels=new Set(LEVELS),quoteSubjects=new Set(),quoteSubjectDeselected=new Set(),quoteSelection=new Set(),quoteDeselected=new Set(),quoteHidePrice=false;
 
@@ -253,8 +254,12 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function money(n){return new Intl.NumberFormat('en-US',{style:'currency',currency:'THB',maximumFractionDigits:2}).format(Number(n)||0)}
 function fmtDateTime(d){return new Intl.DateTimeFormat('en-GB',{timeZone:C.timezone||'Asia/Bangkok',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)}
-const calendarDateFormat=new Intl.DateTimeFormat('en-CA',{timeZone:C.timezone||'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
 function isoDateLocal(d){return calendarDateFormat.format(d)}
+function startingCalendarMonth(){
+  const [year,month,day]=isoDateLocal(new Date()).split('-').map(Number);
+  const monthIndex=month-1+(day>20?1:0);
+  return new Date(Date.UTC(year,monthIndex,1)).toISOString().slice(0,7);
+}
 function parseLocalDate(s){return new Date(`${s}T00:00:00+07:00`)}
 function addDays(d,n){const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x}
 function monthParts(){const [y,m]=currentMonth.split('-').map(Number);return {y,m}}
